@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>CRM Climatização & OS — Demo Eixo Sistemas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --slate-950: #020617;
+  --slate-900: #0F172A;
+  --slate-800: #1E293B;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748B;
+  --slate-400: #94A3B8;
+  --slate-300: #CBD5E1;
+  --slate-200: #E2E8F0;
+  --slate-100: #F1F5F9;
+  --slate-50:  #F8FAFC;
+  --white:     #FFFFFF;
+  --blue-700:  #1D4ED8;
+  --blue-600:  #2563EB;
+  --blue-100:  #DBEAFE;
+  --blue-50:   #EFF6FF;
+  --emerald-700: #047857;
+  --emerald-600: #059669;
+  --emerald-500: #10B981;
+  --emerald-100: #D1FAE5;
+  --emerald-50:  #ECFDF5;
+  --amber-700: #B45309;
+  --amber-100: #FEF3C7;
+  --amber-50:  #FFFBEB;
+  --rose-700:  #BE123C;
+  --rose-600:  #E11D48;
+  --rose-100:  #FFE4E6;
+  --rose-50:   #FFF1F2;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 24px -6px rgba(15, 23, 42, 0.1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; }
+body {
+  font-family: var(--font-body);
+  background: var(--slate-100);
+  color: var(--slate-800);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 48px;
+}
+h1, h2, h3, h4 { font-family: var(--font-display); color: var(--slate-900); line-height: 1.2; letter-spacing: -0.02em; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: inherit; }
+button { cursor: pointer; border: none; background: none; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.demo-topbar {
+  position: sticky; top: 0; z-index: 120;
+  background: var(--slate-950); color: var(--white);
+  border-bottom: 1px solid rgba(255,255,255,.1); padding: 10px 16px;
+}
+.demo-topbar-inner {
+  max-width: 1240px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+}
+.demo-topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.demo-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.82rem; font-weight: 700; color: var(--slate-200);
+  padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,.08);
+}
+.demo-back:hover { background: rgba(255,255,255,.16); color: #fff; }
+.demo-pill {
+  font-size: 0.7rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(245, 158, 11, 0.2); color: #FCD34D; border: 1px solid rgba(245,158,11,.35);
+}
+.demo-topbar-right { display: flex; align-items: center; gap: 8px; }
+.demo-reset-btn {
+  font-size: 0.78rem; font-weight: 600; color: var(--slate-300);
+  padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18);
+}
+.demo-reset-btn:hover { background: rgba(255,255,255,.1); color: #fff; }
+.demo-cta-btn {
+  font-size: 0.8rem; font-weight: 700; color: #fff;
+  padding: 7px 14px; border-radius: 8px; background: var(--emerald-600);
+}
+.demo-cta-btn:hover { background: var(--emerald-700); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 20px 16px; }
+.card {
+  background: var(--white); border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-sm);
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.88rem;
+  min-height: 42px; transition: all .15s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--emerald-600); color: #fff; }
+.btn-primary:hover { background: var(--emerald-700); }
+.btn-blue { background: var(--blue-600); color: #fff; }
+.btn-blue:hover { background: var(--blue-700); }
+.btn-dark { background: var(--slate-900); color: #fff; }
+.btn-dark:hover { background: var(--slate-800); }
+.btn-outline { background: #fff; border: 1px solid var(--slate-300); color: var(--slate-800); }
+.btn-outline:hover { border-color: var(--blue-600); color: var(--blue-600); background: var(--blue-50); }
+.btn-danger { background: var(--rose-50); color: var(--rose-700); border: 1px solid var(--rose-100); }
+.btn-danger:hover { background: var(--rose-100); }
+.btn-sm { min-height: 34px; padding: 5px 11px; font-size: 0.8rem; border-radius: 8px; }
+.btn-block { width: 100%; }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.badge-green { background: var(--emerald-100); color: var(--emerald-700); }
+.badge-blue { background: var(--blue-100); color: var(--blue-700); }
+.badge-amber { background: var(--amber-100); color: var(--amber-700); }
+.badge-rose { background: var(--rose-100); color: var(--rose-700); }
+.badge-slate { background: var(--slate-100); color: var(--slate-700); }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+.kpi-card { background: #fff; border: 1px solid var(--slate-200); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow-sm); }
+.kpi-card small { display: block; font-size: 0.75rem; font-weight: 600; color: var(--slate-500); margin-bottom: 4px; }
+.kpi-card strong { font-family: var(--font-display); font-size: 1.38rem; font-weight: 800; color: var(--slate-900); }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 0.78rem; font-weight: 700; color: var(--slate-700); }
+.input, .select, .textarea {
+  width: 100%; padding: 9px 12px; border-radius: 9px;
+  border: 1px solid var(--slate-300); background: #fff; color: var(--slate-900); font-size: 0.9rem; outline: none;
+}
+.input:focus, .select:focus, .textarea:focus { border-color: var(--blue-600); box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+.table-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; text-align: left; }
+th, td { padding: 11px 12px; border-bottom: 1px solid var(--slate-200); vertical-align: middle; }
+th { background: var(--slate-50); color: var(--slate-600); font-size: 0.74rem; text-transform: uppercase; letter-spacing: .04em; font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,.65); z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px; }
+.modal-backdrop.open { display: flex; }
+.modal { background: #fff; border-radius: 18px; width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto; padding: 22px; box-shadow: 0 24px 50px rgba(2,6,23,.35); }
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--slate-200); }
+.modal-close { width: 32px; height: 32px; border-radius: 8px; background: var(--slate-100); font-weight: 800; color: var(--slate-700); }
+@media (max-width: 860px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .demo-pill { display: none; } .kpi-card strong { font-size: 1.15rem; } }
+@media print { .demo-topbar, .no-print { display: none !important; } body { background: #fff; padding: 0; } }
+
+
+.tabs-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tab-pill { padding: 9px 15px; border-radius: 10px; font-size: 0.85rem; font-weight: 700; background: #fff; border: 1px solid var(--slate-300); color: var(--slate-700); }
+.tab-pill.active { background: var(--slate-900); color: #fff; border-color: var(--slate-900); }
+.quote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.quote-card {
+  background: #fff; border: 2px solid var(--slate-900); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-md);
+}
+.qc-head { background: linear-gradient(135deg, #0F172A, #1D4ED8); color: #fff; padding: 20px; }
+.qc-body { padding: 20px; }
+.alert-item {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 12px; border: 1px solid #FDE68A; background: var(--amber-50); border-radius: 12px; margin-bottom: 10px;
+}
+@media (max-width: 900px) { .quote-grid { grid-template-columns: 1fr; } }
+
+  </style>
+</head>
+<body>
+  <header class="demo-topbar">
+    <div class="demo-topbar-inner">
+      <div class="demo-topbar-left">
+        <a href="../index.html#prova-tecnica" class="demo-back js-back-link">← Voltar ao site</a>
+        <span class="demo-pill">Modo Demonstração • Dados fictícios</span>
+      </div>
+      <div class="demo-topbar-right">
+        <button type="button" class="demo-reset-btn" id="btnResetDemo">Restaurar exemplo</button>
+        <button type="button" class="demo-cta-btn" id="btnDemoWA">Quero um igual</button>
+      </div>
+    </div>
+  </header>
+
+
+<main class="wrap">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
+    <div>
+      <h1 style="font-size:1.45rem;">CRM de Serviços Técnicos &amp; Climatização</h1>
+      <p style="font-size:0.86rem;color:var(--slate-600);">Exemplo para empresas de refrigeração e assistência: agenda de OS, alertas de manutenção preventiva, pagamento parcial e <strong>orçamento visual pronto</strong>.</p>
+    </div>
+    <button type="button" class="btn btn-primary" id="btnNewOs">+ Nova OS de Teste</button>
+  </div>
+
+  <div class="kpi-grid tabular-nums" id="climKpis"></div>
+
+  <div class="tabs-bar">
+    <button type="button" class="tab-pill active" data-ctab="os">📋 Agenda &amp; Ordens de Serviço</button>
+    <button type="button" class="tab-pill" data-ctab="eq">❄️ Equipamentos &amp; Preventiva</button>
+    <button type="button" class="tab-pill" data-ctab="orc">🧾 Gerador de Orçamento Visual</button>
+  </div>
+
+  <section id="ctab-os" class="card">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+      <select id="osFilter" class="select" style="max-width:200px;">
+        <option value="todos">Todas as OS</option>
+        <option value="Agendada">Agendada</option>
+        <option value="Em execução">Em execução</option>
+        <option value="Concluída">Concluída</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>OS</th><th>Cliente / Serviço</th><th>Data</th><th>Total</th><th>Pago</th><th>Saldo</th><th>Status</th><th>Ação</th></tr></thead>
+        <tbody id="osBody" class="tabular-nums"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="ctab-eq" style="display:none;" class="card">
+    <h3 style="margin-bottom:10px;">Alertas de Manutenção Preventiva &amp; Histórico</h3>
+    <div id="eqAlerts"></div>
+  </section>
+
+  <section id="ctab-orc" style="display:none;">
+    <div class="quote-grid">
+      <div class="card" style="display:grid;gap:10px;">
+        <h3>Montar Orçamento</h3>
+        <div class="field"><label for="qClient">Cliente</label><input id="qClient" class="input" value="Clínica Vida Saudável (Demo)" /></div>
+        <div class="field"><label for="qValid">Validade</label><input id="qValid" class="input" value="10 dias" /></div>
+        <div style="border-top:1px solid var(--slate-200);padding-top:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:0.84rem;">Serviços / Peças</strong>
+            <button type="button" class="btn btn-outline btn-sm" id="btnAddQItem">+ Linha</button>
+          </div>
+          <div id="qItemsEdit" style="display:grid;gap:8px;"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="quote-card" id="quoteCardPreview"></div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;" class="no-print">
+          <button type="button" class="btn btn-primary" style="flex:1;" id="btnCopyQuote">Copiar p/ WhatsApp</button>
+          <button type="button" class="btn btn-outline" id="btnPrintQuote">Salvar PDF / Imprimir</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="osModal">
+  <div class="modal">
+    <div class="modal-head"><h3>Nova Ordem de Serviço (Teste)</h3><button type="button" class="modal-close" id="closeOsModal">✕</button></div>
+    <div style="display:grid;gap:10px;">
+      <div class="field"><label>Cliente</label><input id="newOsCli" class="input" placeholder="Ex.: Escritório Central" /></div>
+      <div class="field"><label>Serviço</label><input id="newOsSrv" class="input" value="Higienização Split 12.000 BTUs" /></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="field"><label>Data</label><input id="newOsDate" class="input" value="22/12/2026" /></div>
+        <div class="field"><label>Valor Total (R$)</label><input id="newOsTotal" type="number" class="input tabular-nums" value="320" /></div>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="btnSaveOs">Criar OS</button>
+    </div>
+  </div>
+</div>
+
+
+  <script src="config.js"></script>
+  <script>
+    (function() {
+      if (!window.EIXO_UTILS) {
+        window.EIXO_UTILS = {
+          getConfig: () => ({ whatsappNumero: "5599999999999", siteVoltarUrl: "../index.html", checkoutFinancas360Essencial: "", checkoutFinancas360Pro: "" }),
+          esc: s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"),
+          brl: v => (Number(v)||0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }),
+          openWA: m => window.open("https://wa.me/5599999999999?text=" + encodeURIComponent(m), "_blank", "noopener,noreferrer"),
+          openCheckout: (k, p, m) => window.open("https://wa.me/5599999999999?text=" + encodeURIComponent(m), "_blank", "noopener,noreferrer"),
+          toast: t => alert(t),
+          copyText: (t) => alert("Copiado:\n" + t)
+        };
+      }
+      const cfg = window.EIXO_UTILS.getConfig();
+      const back = document.querySelector(".js-back-link");
+      if (back && cfg.siteVoltarUrl) back.href = cfg.siteVoltarUrl + "#prova-tecnica";
+      const waBtn = document.getElementById("btnDemoWA");
+      if (waBtn) waBtn.addEventListener("click", () => window.EIXO_UTILS.openWA('Olá! Testei a demonstração de CRM de Serviços Técnicos e Climatização da Eixo Sistemas e quero um orçamento.'));
+    })();
+
+let osList = [
+  { id: 301, cli: "Clínica Vida Saudável", srv: "Instalação Split Inverter 18k", date: "18/12/2026", total: 950, paid: 500, st: "Em execução" },
+  { id: 302, cli: "Restaurante Sabor do Vale", srv: "Limpeza + Carga de Gás R410A", date: "19/12/2026", total: 480, paid: 0, st: "Agendada" },
+  { id: 303, cli: "Advocacia Lima & Assoc.", srv: "Manutenção Preventiva (3 máquinas)", date: "16/12/2026", total: 690, paid: 690, st: "Concluída" }
+];
+const EQ_ALERTS = [
+  { cli: "Clínica Vida Saudável", eq: "Split 12.000 BTUs — Sala 02", last: "10/06/2026", due: "Venceu há 8 dias" },
+  { cli: "Restaurante Sabor do Vale", eq: "Cassete 36.000 BTUs — Salão", last: "02/07/2026", due: "Vence em 14 dias" },
+  { cli: "Mercado Central (Demo)", eq: "Câmara Fria 01", last: "18/09/2026", due: "Em dia (Próx: 18/03/2027)" }
+];
+let quoteItems = [
+  { desc: "Instalação Split 12.000 BTUs (mão de obra)", val: 450 },
+  { desc: "Tubulação de cobre 3m + isolamento", val: 210 },
+  { desc: "Suporte condensadora galvanizado", val: 85 }
+];
+
+function renderClim() {
+  const pend = osList.reduce((a, o) => a + Math.max(0, o.total - o.paid), 0);
+  document.getElementById("climKpis").innerHTML = `
+    <div class="kpi-card"><small>OS Agendadas</small><strong>${osList.filter(o => o.st === 'Agendada').length}</strong></div>
+    <div class="kpi-card"><small>Em Execução</small><strong>${osList.filter(o => o.st === 'Em execução').length}</strong></div>
+    <div class="kpi-card"><small>Saldo a Receber</small><strong style="color:var(--rose-700);">${EIXO_UTILS.brl(pend)}</strong></div>
+    <div class="kpi-card"><small>Alertas Preventivos</small><strong style="color:var(--amber-700);">2 ativos</strong></div>
+  `;
+  const flt = document.getElementById("osFilter").value;
+  document.getElementById("osBody").innerHTML = osList.filter(o => flt === "todos" || o.st === flt).map(o => {
+    const saldo = Math.max(0, o.total - o.paid);
+    return `<tr>
+      <td><strong>#${o.id}</strong></td>
+      <td><strong>${EIXO_UTILS.esc(o.cli)}</strong><div style="font-size:0.75rem;color:var(--slate-500);">${EIXO_UTILS.esc(o.srv)}</div></td>
+      <td>${EIXO_UTILS.esc(o.date)}</td>
+      <td><strong>${EIXO_UTILS.brl(o.total)}</strong></td>
+      <td style="color:var(--emerald-700);font-weight:700;">${EIXO_UTILS.brl(o.paid)}</td>
+      <td style="color:${saldo>0?'var(--rose-700)':'var(--slate-500)'};font-weight:700;">${EIXO_UTILS.brl(saldo)}</td>
+      <td><span class="badge ${o.st === 'Concluída' ? 'badge-green' : (o.st === 'Em execução' ? 'badge-blue' : 'badge-amber')}">${o.st}</span></td>
+      <td>${saldo > 0 ? `<button type="button" class="btn btn-primary btn-sm" data-pay-os="${o.id}">Receber Saldo</button>` : `<span class="badge badge-green">✓ Quitado</span>`}</td>
+    </tr>`;
+  }).join("");
+  document.querySelectorAll("[data-pay-os]").forEach(b => b.addEventListener("click", () => {
+    const o = osList.find(x => x.id === Number(b.dataset.payOs));
+    if (o) { o.paid = o.total; o.st = "Concluída"; renderClim(); EIXO_UTILS.toast(`OS #${o.id} quitada e concluída!`); }
+  }));
+
+  document.getElementById("eqAlerts").innerHTML = EQ_ALERTS.map(a => `
+    <div class="alert-item">
+      <div><strong>${EIXO_UTILS.esc(a.cli)}</strong> — ${EIXO_UTILS.esc(a.eq)}<div style="font-size:0.78rem;color:var(--slate-600);">Última revisão: ${a.last}</div></div>
+      <span class="badge ${a.due.includes('Em dia') ? 'badge-green' : 'badge-amber'}">${EIXO_UTILS.esc(a.due)}</span>
+    </div>`).join("");
+}
+
+function renderQuote() {
+  const cli = document.getElementById("qClient").value || "Cliente";
+  const val = document.getElementById("qValid").value || "10 dias";
+  const total = quoteItems.reduce((a, i) => a + (Number(i.val) || 0), 0);
+  document.getElementById("qItemsEdit").innerHTML = quoteItems.map((it, idx) => `
+    <div style="display:grid;grid-template-columns:1.5fr 0.7fr auto;gap:6px;">
+      <input class="input" data-qi-d="${idx}" value="${EIXO_UTILS.esc(it.desc)}" />
+      <input type="number" class="input tabular-nums" data-qi-v="${idx}" value="${it.val}" />
+      <button type="button" class="btn btn-danger btn-sm" data-qi-rm="${idx}">✕</button>
+    </div>`).join("");
+  document.querySelectorAll("[data-qi-d]").forEach(e => e.addEventListener("input", () => { quoteItems[e.dataset.qiD].desc = e.value; renderQuotePreviewOnly(); }));
+  document.querySelectorAll("[data-qi-v]").forEach(e => e.addEventListener("input", () => { quoteItems[e.dataset.qiV].val = parseFloat(e.value) || 0; renderQuotePreviewOnly(); }));
+  document.querySelectorAll("[data-qi-rm]").forEach(e => e.addEventListener("click", () => { quoteItems.splice(Number(e.dataset.qiRm), 1); renderQuote(); }));
+  renderQuotePreviewOnly();
+}
+
+function renderQuotePreviewOnly() {
+  const cli = document.getElementById("qClient").value || "Cliente";
+  const val = document.getElementById("qValid").value || "10 dias";
+  const total = quoteItems.reduce((a, i) => a + (Number(i.val) || 0), 0);
+  document.getElementById("quoteCardPreview").innerHTML = `
+    <div class="qc-head">
+      <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:.06em;opacity:.85;">Orçamento Técnico • Modelo Visual</div>
+      <h3 style="color:#fff;font-size:1.3rem;margin-top:4px;">ClimaNorte Refrigeração</h3>
+      <div style="font-size:0.82rem;opacity:.9;">Cliente: <strong>${EIXO_UTILS.esc(cli)}</strong> • Validade: ${EIXO_UTILS.esc(val)}</div>
+    </div>
+    <div class="qc-body tabular-nums">
+      ${quoteItems.map(i => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--slate-100);font-size:0.88rem;"><span>${EIXO_UTILS.esc(i.desc)}</span><strong>${EIXO_UTILS.brl(i.val)}</strong></div>`).join("")}
+      <div style="display:flex;justify-content:space-between;padding-top:12px;font-family:var(--font-display);font-size:1.25rem;font-weight:800;color:var(--slate-900);">
+        <span>Total do Orçamento</span><span style="color:var(--emerald-700);">${EIXO_UTILS.brl(total)}</span>
+      </div>
+      <div style="font-size:0.76rem;color:var(--slate-500);margin-top:8px;">Pagamento facilitado via PIX, Cartão ou Entrada + Saldo na conclusão.</div>
+    </div>
+  `;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderClim(); renderQuote();
+  document.querySelectorAll("[data-ctab]").forEach(b => b.addEventListener("click", () => {
+    const t = b.dataset.ctab;
+    document.querySelectorAll("[data-ctab]").forEach(x => x.classList.toggle("active", x === b));
+    ["os", "eq", "orc"].forEach(id => document.getElementById("ctab-" + id).style.display = id === t ? "" : "none");
+  }));
+  document.getElementById("osFilter").addEventListener("change", renderClim);
+  document.getElementById("qClient").addEventListener("input", renderQuotePreviewOnly);
+  document.getElementById("qValid").addEventListener("input", renderQuotePreviewOnly);
+  document.getElementById("btnAddQItem").addEventListener("click", () => { quoteItems.push({ desc: "Novo serviço / peça", val: 120 }); renderQuote(); });
+  document.getElementById("btnCopyQuote").addEventListener("click", () => {
+    const total = quoteItems.reduce((a, i) => a + (Number(i.val) || 0), 0);
+    const txt = `*ORÇAMENTO — ClimaNorte (Demo)*\nCliente: ${document.getElementById("qClient").value}\n` +
+      quoteItems.map(i => `• ${i.desc}: ${EIXO_UTILS.brl(i.val)}`).join("\n") +
+      `\n*Total: ${EIXO_UTILS.brl(total)}*\nValidade: ${document.getElementById("qValid").value}`;
+    EIXO_UTILS.copyText(txt, "Orçamento copiado para WhatsApp!");
+  });
+  document.getElementById("btnPrintQuote").addEventListener("click", () => window.print());
+  document.getElementById("btnNewOs").addEventListener("click", () => document.getElementById("osModal").classList.add("open"));
+  document.getElementById("closeOsModal").addEventListener("click", () => document.getElementById("osModal").classList.remove("open"));
+  document.getElementById("btnSaveOs").addEventListener("click", () => {
+    osList.unshift({
+      id: Math.max(...osList.map(x => x.id)) + 1,
+      cli: document.getElementById("newOsCli").value.trim() || "Cliente Demo",
+      srv: document.getElementById("newOsSrv").value.trim() || "Visita Técnica",
+      date: document.getElementById("newOsDate").value.trim() || "22/12/2026",
+      total: parseFloat(document.getElementById("newOsTotal").value) || 0,
+      paid: 0, st: "Agendada"
+    });
+    document.getElementById("osModal").classList.remove("open");
+    renderClim(); EIXO_UTILS.toast("OS criada!");
+  });
+  document.getElementById("btnResetDemo").addEventListener("click", () => {
+    osList = [
+      { id: 301, cli: "Clínica Vida Saudável", srv: "Instalação Split Inverter 18k", date: "18/12/2026", total: 950, paid: 500, st: "Em execução" },
+      { id: 302, cli: "Restaurante Sabor do Vale", srv: "Limpeza + Carga de Gás R410A", date: "19/12/2026", total: 480, paid: 0, st: "Agendada" },
+      { id: 303, cli: "Advocacia Lima & Assoc.", srv: "Manutenção Preventiva (3 máquinas)", date: "16/12/2026", total: 690, paid: 690, st: "Concluída" }
+    ];
+    quoteItems = [
+      { desc: "Instalação Split 12.000 BTUs (mão de obra)", val: 450 },
+      { desc: "Tubulação de cobre 3m + isolamento", val: 210 },
+      { desc: "Suporte condensadora galvanizado", val: 85 }
+    ];
+    renderClim(); renderQuote(); EIXO_UTILS.toast("CRM Climatização restaurado!");
+  });
+});
+
+  </script>
+</body>
+</html>

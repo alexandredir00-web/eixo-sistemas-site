@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>Vitrine Digital & Catálogo — Demo Eixo Sistemas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --slate-950: #020617;
+  --slate-900: #0F172A;
+  --slate-800: #1E293B;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748B;
+  --slate-400: #94A3B8;
+  --slate-300: #CBD5E1;
+  --slate-200: #E2E8F0;
+  --slate-100: #F1F5F9;
+  --slate-50:  #F8FAFC;
+  --white:     #FFFFFF;
+  --blue-700:  #1D4ED8;
+  --blue-600:  #2563EB;
+  --blue-100:  #DBEAFE;
+  --blue-50:   #EFF6FF;
+  --emerald-700: #047857;
+  --emerald-600: #059669;
+  --emerald-500: #10B981;
+  --emerald-100: #D1FAE5;
+  --emerald-50:  #ECFDF5;
+  --amber-700: #B45309;
+  --amber-100: #FEF3C7;
+  --amber-50:  #FFFBEB;
+  --rose-700:  #BE123C;
+  --rose-600:  #E11D48;
+  --rose-100:  #FFE4E6;
+  --rose-50:   #FFF1F2;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 24px -6px rgba(15, 23, 42, 0.1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; }
+body {
+  font-family: var(--font-body);
+  background: var(--slate-100);
+  color: var(--slate-800);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 48px;
+}
+h1, h2, h3, h4 { font-family: var(--font-display); color: var(--slate-900); line-height: 1.2; letter-spacing: -0.02em; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: inherit; }
+button { cursor: pointer; border: none; background: none; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* BARRA FIXA DE DEMONSTRAÇÃO */
+.demo-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  background: var(--slate-950);
+  color: var(--white);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  padding: 10px 16px;
+}
+.demo-topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.demo-topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.demo-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.82rem; font-weight: 700; color: var(--slate-200);
+  padding: 6px 10px; border-radius: 8px;
+  background: rgba(255,255,255,.08);
+  transition: background .15s;
+}
+.demo-back:hover { background: rgba(255,255,255,.16); color: #fff; }
+.demo-pill {
+  font-size: 0.7rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(245, 158, 11, 0.2); color: #FCD34D; border: 1px solid rgba(245,158,11,.35);
+}
+.demo-topbar-right { display: flex; align-items: center; gap: 8px; }
+.demo-reset-btn {
+  font-size: 0.78rem; font-weight: 600; color: var(--slate-300);
+  padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18);
+}
+.demo-reset-btn:hover { background: rgba(255,255,255,.1); color: #fff; }
+.demo-cta-btn {
+  font-size: 0.8rem; font-weight: 700; color: #fff;
+  padding: 7px 14px; border-radius: 8px;
+  background: var(--emerald-600);
+  transition: background .15s;
+}
+.demo-cta-btn:hover { background: var(--emerald-700); }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 20px 16px; }
+.card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.88rem;
+  min-height: 42px; transition: all .15s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--emerald-600); color: #fff; }
+.btn-primary:hover { background: var(--emerald-700); }
+.btn-blue { background: var(--blue-600); color: #fff; }
+.btn-blue:hover { background: var(--blue-700); }
+.btn-dark { background: var(--slate-900); color: #fff; }
+.btn-dark:hover { background: var(--slate-800); }
+.btn-outline { background: #fff; border: 1px solid var(--slate-300); color: var(--slate-800); }
+.btn-outline:hover { border-color: var(--blue-600); color: var(--blue-600); background: var(--blue-50); }
+.btn-danger { background: var(--rose-50); color: var(--rose-700); border: 1px solid var(--rose-100); }
+.btn-danger:hover { background: var(--rose-100); }
+.btn-sm { min-height: 34px; padding: 5px 11px; font-size: 0.8rem; border-radius: 8px; }
+.btn-block { width: 100%; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+  white-space: nowrap;
+}
+.badge-green { background: var(--emerald-100); color: var(--emerald-700); }
+.badge-blue { background: var(--blue-100); color: var(--blue-700); }
+.badge-amber { background: var(--amber-100); color: var(--amber-700); }
+.badge-rose { background: var(--rose-100); color: var(--rose-700); }
+.badge-slate { background: var(--slate-100); color: var(--slate-700); }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+.kpi-card { background: #fff; border: 1px solid var(--slate-200); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow-sm); }
+.kpi-card small { display: block; font-size: 0.75rem; font-weight: 600; color: var(--slate-500); margin-bottom: 4px; }
+.kpi-card strong { font-family: var(--font-display); font-size: 1.38rem; font-weight: 800; color: var(--slate-900); }
+
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 0.78rem; font-weight: 700; color: var(--slate-700); }
+.input, .select, .textarea {
+  width: 100%; padding: 9px 12px; border-radius: 9px;
+  border: 1px solid var(--slate-300); background: #fff;
+  color: var(--slate-900); font-size: 0.9rem; outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.input:focus, .select:focus, .textarea:focus {
+  border-color: var(--blue-600);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+}
+
+.table-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; text-align: left; }
+th, td { padding: 11px 12px; border-bottom: 1px solid var(--slate-200); vertical-align: middle; }
+th { background: var(--slate-50); color: var(--slate-600); font-size: 0.74rem; text-transform: uppercase; letter-spacing: .04em; font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(2,6,23,.65);
+  z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: #fff; border-radius: 18px; width: 100%; max-width: 540px;
+  max-height: 92vh; overflow-y: auto; padding: 22px; box-shadow: 0 24px 50px rgba(2,6,23,.35);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--slate-200); }
+.modal-close { width: 32px; height: 32px; border-radius: 8px; background: var(--slate-100); font-weight: 800; color: var(--slate-700); }
+
+@media (max-width: 860px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .demo-topbar-inner { justify-content: space-between; }
+  .demo-pill { display: none; }
+  .kpi-card strong { font-size: 1.15rem; }
+}
+@media print {
+  .demo-topbar, .no-print { display: none !important; }
+  body { background: #fff; padding: 0; }
+}
+
+
+.store-banner {
+  background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+  color: #fff; border-radius: 18px; padding: 26px; margin-bottom: 18px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+}
+.store-banner h1 { color: #fff; font-size: 1.55rem; margin-bottom: 6px; }
+.store-banner p { color: #CBD5E1; font-size: 0.9rem; max-width: 560px; }
+.controls-bar {
+  display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 16px;
+}
+.cat-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.cat-chip {
+  padding: 7px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+  background: #fff; border: 1px solid var(--slate-300); color: var(--slate-700);
+}
+.cat-chip.active { background: var(--slate-900); color: #fff; border-color: var(--slate-900); }
+.prod-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.prod-card {
+  background: #fff; border: 1px solid var(--slate-200); border-radius: 16px; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-sm);
+}
+.prod-art {
+  height: 120px; display: grid; place-items: center; position: relative; font-size: 2.3rem;
+}
+.prod-badge {
+  position: absolute; top: 10px; left: 10px; font-size: 0.68rem; font-weight: 800;
+  padding: 3px 8px; border-radius: 999px; background: var(--emerald-600); color: #fff;
+}
+.prod-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.prod-cat { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--blue-600); }
+.prod-body h3 { font-size: 0.98rem; }
+.prod-body p { font-size: 0.78rem; color: var(--slate-500); margin-bottom: 6px; }
+.price-old { font-size: 0.76rem; color: var(--slate-400); text-decoration: line-through; }
+.price-now { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; color: var(--slate-900); }
+.cart-fab {
+  position: fixed; right: 18px; bottom: 18px; z-index: 150;
+  background: var(--emerald-600); color: #fff; padding: 12px 20px; border-radius: 999px;
+  font-weight: 800; font-size: 0.9rem; box-shadow: 0 12px 28px rgba(5,150,105,.45);
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.cart-fab:hover { background: var(--emerald-700); }
+.drawer-bg { position: fixed; inset: 0; background: rgba(2,6,23,.55); z-index: 210; display: none; justify-content: flex-end; }
+.drawer-bg.open { display: flex; }
+.drawer { width: 100%; max-width: 410px; background: #fff; height: 100%; display: flex; flex-direction: column; padding: 18px; overflow-y: auto; }
+.bag-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--slate-200); }
+.qty-ctrl { display: inline-flex; align-items: center; gap: 6px; background: var(--slate-100); border-radius: 8px; padding: 2px; }
+.qty-ctrl button { width: 26px; height: 26px; border-radius: 6px; background: #fff; font-weight: 800; }
+.wa-preview {
+  background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 10px; padding: 12px;
+  font-family: ui-monospace, monospace; font-size: 0.76rem; white-space: pre-wrap; color: #064E3B; margin-top: 10px;
+}
+@media (max-width: 980px) { .prod-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .prod-grid { grid-template-columns: 1fr; } }
+
+  </style>
+</head>
+<body>
+  <header class="demo-topbar">
+    <div class="demo-topbar-inner">
+      <div class="demo-topbar-left">
+        <a href="../index.html#solucoes" class="demo-back js-back-link">← Voltar ao site</a>
+        <span class="demo-pill">Modo Demonstração • Dados fictícios</span>
+      </div>
+      <div class="demo-topbar-right">
+        <button type="button" class="demo-reset-btn" id="btnResetDemo">Restaurar exemplo</button>
+        <button type="button" class="demo-cta-btn" id="btnDemoWA">Quero um igual</button>
+      </div>
+    </div>
+  </header>
+
+
+<main class="wrap" style="padding-bottom:84px;">
+  <section class="store-banner">
+    <div>
+      <span class="badge" style="background:rgba(255,255,255,.15);color:#fff;margin-bottom:10px;">Vitrine Digital Modelo • Eixo Sistemas</span>
+      <h1>Aura &amp; Essência — Catálogo Inteligente</h1>
+      <p>Exemplo de vitrine rápida para lojas locais, perfumarias e revendedores: o cliente navega, monta a sacola no celular e envia o pedido pronto no seu WhatsApp.</p>
+    </div>
+    <button type="button" class="btn btn-primary" id="btnOpenBagTop">🛒 Ver Sacola (<span id="topBagCount">0</span>)</button>
+  </section>
+
+  <div class="controls-bar">
+    <div class="cat-chips" id="catChips"></div>
+    <input type="text" id="vitSearch" class="input" style="max-width:260px;" placeholder="Buscar produto..." />
+  </div>
+
+  <div class="prod-grid" id="prodGrid"></div>
+</main>
+
+<button type="button" class="cart-fab tabular-nums" id="btnBagFab">
+  🛒 Sacola (<span id="fabCount">0</span>) • <span id="fabTotal">R$ 0,00</span>
+</button>
+
+<div class="drawer-bg" id="bagDrawer">
+  <div class="drawer">
+    <div class="modal-head">
+      <h3>Sua Sacola de Pedido</h3>
+      <button type="button" class="modal-close" id="closeBag">✕</button>
+    </div>
+    <div id="bagItems" style="flex:1;"></div>
+
+    <div style="border-top:1px solid var(--slate-200);padding-top:12px;margin-top:12px;display:grid;gap:10px;">
+      <div class="field"><label>Seu nome (cliente teste)</label><input type="text" id="bagName" class="input" placeholder="Ex.: Ana Paula" /></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="field">
+          <label>Recebimento</label>
+          <select id="bagShip" class="select">
+            <option value="Retirada na loja (Grátis)">Retirada (Grátis)</option>
+            <option value="Entrega local (+R$ 8,00)">Entrega (+R$ 8)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Pagamento</label>
+          <select id="bagPay" class="select">
+            <option value="PIX">PIX</option>
+            <option value="Cartão">Cartão</option>
+            <option value="Dinheiro">Dinheiro</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-family:var(--font-display);font-size:1.15rem;font-weight:800;" class="tabular-nums">
+        <span>Total do Pedido</span>
+        <span id="bagTotal">R$ 0,00</span>
+      </div>
+      <div class="wa-preview" id="waOrderPreview">Adicione produtos para visualizar a mensagem pronta do WhatsApp.</div>
+      <button type="button" class="btn btn-primary btn-block" id="btnCopyOrder">Copiar Mensagem do Pedido</button>
+    </div>
+  </div>
+</div>
+
+
+  <script src="config.js"></script>
+  <script>
+    (function() {
+      if (!window.EIXO_UTILS) {
+        window.EIXO_UTILS = {
+          getConfig: () => ({ whatsappNumero: "5599999999999", siteVoltarUrl: "../index.html", checkoutFinancas360Essencial: "", checkoutFinancas360Pro: "" }),
+          esc: s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"),
+          brl: v => (Number(v)||0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }),
+          openWA: m => window.open("https://wa.me/5599999999999?text=" + encodeURIComponent(m), "_blank", "noopener,noreferrer"),
+          openCheckout: (k, p, m) => window.open("https://wa.me/5599999999999?text=" + encodeURIComponent(m), "_blank", "noopener,noreferrer"),
+          toast: t => alert(t),
+          copyText: (t) => alert("Copiado:\n" + t)
+        };
+      }
+      const cfg = window.EIXO_UTILS.getConfig();
+      const back = document.querySelector(".js-back-link");
+      if (back && cfg.siteVoltarUrl) back.href = cfg.siteVoltarUrl + "#solucoes";
+      const waBtn = document.getElementById("btnDemoWA");
+      if (waBtn) waBtn.addEventListener("click", () => window.EIXO_UTILS.openWA('Olá! Testei a demonstração de Vitrine Digital e Catálogo com pedido no WhatsApp da Eixo Sistemas e quero criar uma para minha loja.'));
+    })();
+
+const CATALOG = [
+  { id: 1, nome: "Colônia Brisa Floral 100ml", cat: "Perfumaria", desc: "Notas suaves e fixação prolongada.", old: 169.90, price: 129.90, tag: "-24%", icon: "🌸", bg: "linear-gradient(135deg,#FCE7F3,#FBCFE8)" },
+  { id: 2, nome: "Deo Parfum Âmbar Intenso 75ml", cat: "Perfumaria", desc: "Amadeirado marcante para noite.", old: 219.90, price: 179.90, tag: "Destaque", icon: "✨", bg: "linear-gradient(135deg,#FEF3C7,#FDE68A)" },
+  { id: 3, nome: "Kit Hidratante Corporal 400ml + Sabonete", cat: "Presentes", desc: "Embalagem presenteável inclusa.", old: 98.00, price: 79.90, tag: "Kit", icon: "🎁", bg: "linear-gradient(135deg,#DBEAFE,#BFDBFE)" },
+  { id: 4, nome: "Óleo Bifásico Nutritivo 200ml", cat: "Cuidados", desc: "Toque seco com óleo de amêndoas.", old: 79.90, price: 64.90, tag: "Novo", icon: "💧", bg: "linear-gradient(135deg,#D1FAE5,#A7F3D0)" },
+  { id: 5, nome: "Difusor de Aromas Alecrim 250ml", cat: "Casa", desc: "Varetas de fibra de algodão.", old: 89.00, price: 69.90, tag: "-21%", icon: "🌿", bg: "linear-gradient(135deg,#ECFDF5,#D1FAE5)" },
+  { id: 6, nome: "Creme para Mãos Karité 75g", cat: "Cuidados", desc: "Hidratação rápida para o dia a dia.", old: 39.90, price: 29.90, tag: "", icon: "🧴", bg: "linear-gradient(135deg,#F1F5F9,#E2E8F0)" },
+  { id: 7, nome: "Caixa Presente Mini Perfumes (3x15ml)", cat: "Presentes", desc: "Ideal para levar na bolsa.", old: 129.00, price: 99.90, tag: "Oferta", icon: "🎀", bg: "linear-gradient(135deg,#FFE4E6,#FECDD3)" },
+  { id: 8, nome: "Vela Aromática Baunilha & Canela", cat: "Casa", desc: "Duração aproximada de 30 horas.", old: 65.00, price: 54.90, tag: "", icon: "🕯️", bg: "linear-gradient(135deg,#FFEDD5,#FED7AA)" }
+];
+const CATS = ["Todos", "Perfumaria", "Cuidados", "Presentes", "Casa"];
+let activeCat = "Todos";
+let bag = { 1: 1 };
+
+function renderCats() {
+  document.getElementById("catChips").innerHTML = CATS.map(c =>
+    `<button type="button" class="cat-chip ${c === activeCat ? 'active' : ''}" data-cat="${c}">${c}</button>`
+  ).join("");
+  document.querySelectorAll("[data-cat]").forEach(b => b.addEventListener("click", () => {
+    activeCat = b.dataset.cat; renderCats(); renderProducts();
+  }));
+}
+
+function renderProducts() {
+  const q = document.getElementById("vitSearch").value.trim().toLowerCase();
+  const list = CATALOG.filter(p => (activeCat === "Todos" || p.cat === activeCat) && (!q || p.nome.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
+  document.getElementById("prodGrid").innerHTML = list.map(p => `
+    <article class="prod-card">
+      <div class="prod-art" style="background:${p.bg};">
+        ${p.tag ? `<span class="prod-badge">${EIXO_UTILS.esc(p.tag)}</span>` : ""}
+        <span aria-hidden="true">${p.icon}</span>
+      </div>
+      <div class="prod-body">
+        <span class="prod-cat">${EIXO_UTILS.esc(p.cat)}</span>
+        <h3>${EIXO_UTILS.esc(p.nome)}</h3>
+        <p>${EIXO_UTILS.esc(p.desc)}</p>
+        <div class="tabular-nums" style="margin-top:auto;">
+          <div class="price-old">${EIXO_UTILS.brl(p.old)}</div>
+          <div class="price-now">${EIXO_UTILS.brl(p.price)}</div>
+        </div>
+        <button type="button" class="btn btn-dark btn-block btn-sm" style="margin-top:8px;" data-add="${p.id}">+ Adicionar à sacola</button>
+      </div>
+    </article>
+  `).join("") || `<div style="grid-column:1/-1;text-align:center;color:var(--slate-500);padding:24px;">Nenhum item encontrado.</div>`;
+  document.querySelectorAll("[data-add]").forEach(b => b.addEventListener("click", () => {
+    const id = Number(b.dataset.add);
+    bag[id] = (bag[id] || 0) + 1;
+    updateBagUI();
+    EIXO_UTILS.toast("Adicionado à sacola!");
+  }));
+}
+
+function buildOrderMessage() {
+  const entries = Object.entries(bag).filter(([,q]) => q > 0).map(([id,q]) => ({ p: CATALOG.find(x => x.id === Number(id)), q }));
+  if (!entries.length) return { text: "Adicione produtos para visualizar a mensagem pronta do WhatsApp.", total: 0, count: 0 };
+  const ship = document.getElementById("bagShip").value;
+  const shipFee = ship.includes("+R$ 8") ? 8 : 0;
+  const pay = document.getElementById("bagPay").value;
+  const name = document.getElementById("bagName").value.trim() || "Cliente Demo";
+  const sub = entries.reduce((a, e) => a + e.p.price * e.q, 0);
+  const total = sub + shipFee;
+  const count = entries.reduce((a, e) => a + e.q, 0);
+  const lines = [
+    `*Novo Pedido — Aura & Essência (Demo)*`,
+    `Cliente: ${name}`,
+    ``,
+    ...entries.map(e => `• ${e.q}x ${e.p.nome} — ${EIXO_UTILS.brl(e.p.price * e.q)}`),
+    ``,
+    `Recebimento: ${ship}`,
+    `Pagamento: ${pay}`,
+    `*Total: ${EIXO_UTILS.brl(total)}*`
+  ];
+  return { text: lines.join("\n"), total, count };
+}
+
+function updateBagUI() {
+  const info = buildOrderMessage();
+  document.getElementById("fabCount").textContent = info.count;
+  document.getElementById("topBagCount").textContent = info.count;
+  document.getElementById("fabTotal").textContent = EIXO_UTILS.brl(info.total);
+  document.getElementById("bagTotal").textContent = EIXO_UTILS.brl(info.total);
+  document.getElementById("waOrderPreview").textContent = info.text;
+
+  const entries = Object.entries(bag).filter(([,q]) => q > 0).map(([id,q]) => ({ p: CATALOG.find(x => x.id === Number(id)), q }));
+  document.getElementById("bagItems").innerHTML = entries.length ? entries.map(e => `
+    <div class="bag-item tabular-nums">
+      <div>
+        <strong style="font-size:0.86rem;">${EIXO_UTILS.esc(e.p.nome)}</strong>
+        <div style="font-size:0.78rem;color:var(--slate-500);">${EIXO_UTILS.brl(e.p.price)} cada</div>
+      </div>
+      <div class="qty-ctrl">
+        <button type="button" data-dec="${e.p.id}">−</button>
+        <strong style="min-width:18px;text-align:center;">${e.q}</strong>
+        <button type="button" data-inc="${e.p.id}">+</button>
+      </div>
+    </div>
+  `).join("") : `<div style="padding:20px;text-align:center;color:var(--slate-500);">Sua sacola está vazia.</div>`;
+  document.querySelectorAll("[data-dec]").forEach(b => b.addEventListener("click", () => {
+    const id = Number(b.dataset.dec); bag[id] = Math.max(0, (bag[id]||0) - 1); if (!bag[id]) delete bag[id]; updateBagUI();
+  }));
+  document.querySelectorAll("[data-inc]").forEach(b => b.addEventListener("click", () => {
+    const id = Number(b.dataset.inc); bag[id] = (bag[id]||0) + 1; updateBagUI();
+  }));
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderCats(); renderProducts(); updateBagUI();
+  document.getElementById("vitSearch").addEventListener("input", renderProducts);
+  ["bagName", "bagShip", "bagPay"].forEach(id => document.getElementById(id).addEventListener("input", updateBagUI));
+  document.getElementById("btnBagFab").addEventListener("click", () => document.getElementById("bagDrawer").classList.add("open"));
+  document.getElementById("btnOpenBagTop").addEventListener("click", () => document.getElementById("bagDrawer").classList.add("open"));
+  document.getElementById("closeBag").addEventListener("click", () => document.getElementById("bagDrawer").classList.remove("open"));
+  document.getElementById("bagDrawer").addEventListener("click", e => { if (e.target.id === "bagDrawer") e.target.classList.remove("open"); });
+  document.getElementById("btnCopyOrder").addEventListener("click", () => {
+    const info = buildOrderMessage();
+    if (!info.count) { EIXO_UTILS.toast("Adicione itens primeiro."); return; }
+    EIXO_UTILS.copyText(info.text, "Mensagem do pedido copiada! (No site real, já abre o WhatsApp da loja)");
+  });
+  document.getElementById("btnResetDemo").addEventListener("click", () => {
+    bag = { 1: 1 }; activeCat = "Todos"; document.getElementById("vitSearch").value = "";
+    renderCats(); renderProducts(); updateBagUI(); EIXO_UTILS.toast("Vitrine restaurada!");
+  });
+});
+
+  </script>
+</body>
+</html>

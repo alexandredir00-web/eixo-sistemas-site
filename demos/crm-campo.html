@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>CRM Vendas & Avarias — Demo Eixo Sistemas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --slate-950: #020617;
+  --slate-900: #0F172A;
+  --slate-800: #1E293B;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748B;
+  --slate-400: #94A3B8;
+  --slate-300: #CBD5E1;
+  --slate-200: #E2E8F0;
+  --slate-100: #F1F5F9;
+  --slate-50:  #F8FAFC;
+  --white:     #FFFFFF;
+  --blue-700:  #1D4ED8;
+  --blue-600:  #2563EB;
+  --blue-100:  #DBEAFE;
+  --blue-50:   #EFF6FF;
+  --emerald-700: #047857;
+  --emerald-600: #059669;
+  --emerald-500: #10B981;
+  --emerald-100: #D1FAE5;
+  --emerald-50:  #ECFDF5;
+  --amber-700: #B45309;
+  --amber-100: #FEF3C7;
+  --amber-50:  #FFFBEB;
+  --rose-700:  #BE123C;
+  --rose-600:  #E11D48;
+  --rose-100:  #FFE4E6;
+  --rose-50:   #FFF1F2;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 24px -6px rgba(15, 23, 42, 0.1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; }
+body {
+  font-family: var(--font-body);
+  background: var(--slate-100);
+  color: var(--slate-800);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 48px;
+}
+h1, h2, h3, h4 { font-family: var(--font-display); color: var(--slate-900); line-height: 1.2; letter-spacing: -0.02em; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: inherit; }
+button { cursor: pointer; border: none; background: none; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* BARRA FIXA DE DEMONSTRAÇÃO */
+.demo-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  background: var(--slate-950);
+  color: var(--white);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  padding: 10px 16px;
+}
+.demo-topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.demo-topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.demo-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.82rem; font-weight: 700; color: var(--slate-200);
+  padding: 6px 10px; border-radius: 8px;
+  background: rgba(255,255,255,.08);
+  transition: background .15s;
+}
+.demo-back:hover { background: rgba(255,255,255,.16); color: #fff; }
+.demo-pill {
+  font-size: 0.7rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(245, 158, 11, 0.2); color: #FCD34D; border: 1px solid rgba(245,158,11,.35);
+}
+.demo-topbar-right { display: flex; align-items: center; gap: 8px; }
+.demo-reset-btn {
+  font-size: 0.78rem; font-weight: 600; color: var(--slate-300);
+  padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18);
+}
+.demo-reset-btn:hover { background: rgba(255,255,255,.1); color: #fff; }
+.demo-cta-btn {
+  font-size: 0.8rem; font-weight: 700; color: #fff;
+  padding: 7px 14px; border-radius: 8px;
+  background: var(--emerald-600);
+  transition: background .15s;
+}
+.demo-cta-btn:hover { background: var(--emerald-700); }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 20px 16px; }
+.card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.88rem;
+  min-height: 42px; transition: all .15s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--emerald-600); color: #fff; }
+.btn-primary:hover { background: var(--emerald-700); }
+.btn-blue { background: var(--blue-600); color: #fff; }
+.btn-blue:hover { background: var(--blue-700); }
+.btn-dark { background: var(--slate-900); color: #fff; }
+.btn-dark:hover { background: var(--slate-800); }
+.btn-outline { background: #fff; border: 1px solid var(--slate-300); color: var(--slate-800); }
+.btn-outline:hover { border-color: var(--blue-600); color: var(--blue-600); background: var(--blue-50); }
+.btn-danger { background: var(--rose-50); color: var(--rose-700); border: 1px solid var(--rose-100); }
+.btn-danger:hover { background: var(--rose-100); }
+.btn-sm { min-height: 34px; padding: 5px 11px; font-size: 0.8rem; border-radius: 8px; }
+.btn-block { width: 100%; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+  white-space: nowrap;
+}
+.badge-green { background: var(--emerald-100); color: var(--emerald-700); }
+.badge-blue { background: var(--blue-100); color: var(--blue-700); }
+.badge-amber { background: var(--amber-100); color: var(--amber-700); }
+.badge-rose { background: var(--rose-100); color: var(--rose-700); }
+.badge-slate { background: var(--slate-100); color: var(--slate-700); }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+.kpi-card { background: #fff; border: 1px solid var(--slate-200); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow-sm); }
+.kpi-card small { display: block; font-size: 0.75rem; font-weight: 600; color: var(--slate-500); margin-bottom: 4px; }
+.kpi-card strong { font-family: var(--font-display); font-size: 1.38rem; font-weight: 800; color: var(--slate-900); }
+
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 0.78rem; font-weight: 700; color: var(--slate-700); }
+.input, .select, .textarea {
+  width: 100%; padding: 9px 12px; border-radius: 9px;
+  border: 1px solid var(--slate-300); background: #fff;
+  color: var(--slate-900); font-size: 0.9rem; outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.input:focus, .select:focus, .textarea:focus {
+  border-color: var(--blue-600);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+}
+
+.table-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; text-align: left; }
+th, td { padding: 11px 12px; border-bottom: 1px solid var(--slate-200); vertical-align: middle; }
+th { background: var(--slate-50); color: var(--slate-600); font-size: 0.74rem; text-transform: uppercase; letter-spacing: .04em; font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(2,6,23,.65);
+  z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: #fff; border-radius: 18px; width: 100%; max-width: 540px;
+  max-height: 92vh; overflow-y: auto; padding: 22px; box-shadow: 0 24px 50px rgba(2,6,23,.35);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--slate-200); }
+.modal-close { width: 32px; height: 32px; border-radius: 8px; background: var(--slate-100); font-weight: 800; color: var(--slate-700); }
+
+@media (max-width: 860px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .demo-topbar-inner { justify-content: space-between; }
+  .demo-pill { display: none; }
+  .kpi-card strong { font-size: 1.15rem; }
+}
+@media print {
+  .demo-topbar, .no-print { display: none !important; }
+  body { background: #fff; padding: 0; }
+}
+
+
+.hero-bar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  margin-bottom: 18px;
+}
+.hero-bar h1 { font-size: 1.45rem; }
+.hero-bar p { font-size: 0.88rem; color: var(--slate-600); }
+.mode-switch {
+  display: inline-flex; background: var(--slate-200); padding: 4px; border-radius: 12px; gap: 4px;
+}
+.mode-btn {
+  padding: 8px 14px; border-radius: 9px; font-size: 0.84rem; font-weight: 700; color: var(--slate-600);
+}
+.mode-btn.active { background: var(--slate-900); color: #fff; box-shadow: var(--shadow-sm); }
+
+.crm-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; }
+.phone-frame {
+  max-width: 460px; margin: 0 auto;
+  border: 6px solid var(--slate-900); border-radius: 28px; background: var(--slate-50);
+  padding: 16px; box-shadow: 0 20px 40px -12px rgba(15,23,42,.28);
+}
+.phone-notch-sm { width: 70px; height: 6px; background: var(--slate-300); border-radius: 99px; margin: 0 auto 12px; }
+.cart-row {
+  display: grid; grid-template-columns: 1.4fr 0.7fr 0.9fr auto; gap: 8px; align-items: center;
+  padding: 8px; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 10px;
+  margin-bottom: 8px; font-size: 0.82rem;
+}
+.summary-box {
+  background: var(--slate-900); color: #fff; border-radius: 12px; padding: 14px; margin: 12px 0;
+  display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem;
+}
+.summary-box .row { display: flex; justify-content: space-between; }
+.summary-box .total { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; color: #6EE7B7; border-top: 1px solid rgba(255,255,255,.15); padding-top: 8px; margin-top: 4px; }
+.order-card-m {
+  background: #fff; border: 1px solid var(--slate-200); border-radius: 12px; padding: 12px; margin-bottom: 10px;
+}
+.order-card-m .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.lock-note { font-size: 0.74rem; color: var(--slate-500); background: var(--slate-100); padding: 4px 8px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+.receipt-paper {
+  background: #fff; border: 1.5px dashed var(--slate-300); border-radius: 12px; padding: 18px;
+  font-size: 0.86rem; color: var(--slate-900);
+}
+.receipt-paper .r-head { text-align: center; border-bottom: 1px solid var(--slate-200); padding-bottom: 10px; margin-bottom: 10px; }
+.receipt-paper .r-line { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; }
+.pay-chip-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.pay-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+@media (max-width: 900px) { .crm-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .cart-row { grid-template-columns: 1fr 1fr; } }
+
+  </style>
+</head>
+<body>
+  <header class="demo-topbar">
+    <div class="demo-topbar-inner">
+      <div class="demo-topbar-left">
+        <a href="../index.html#solucoes" class="demo-back js-back-link">← Voltar ao site</a>
+        <span class="demo-pill">Modo Demonstração • Dados fictícios</span>
+      </div>
+      <div class="demo-topbar-right">
+        <button type="button" class="demo-reset-btn" id="btnResetDemo">Restaurar exemplo</button>
+        <button type="button" class="demo-cta-btn" id="btnDemoWA">Quero um igual</button>
+      </div>
+    </div>
+  </header>
+
+
+<main class="wrap">
+  <div class="hero-bar">
+    <div>
+      <h1>CRM de Vendas Externas &amp; Controle de Avarias</h1>
+      <p>Simule o fluxo completo: o consultor lança no <strong>Android</strong> com preço livre e pagamento parcial; a baixa fica restrita ao <strong>Escritório</strong>.</p>
+    </div>
+    <div class="mode-switch" role="tablist" aria-label="Alternar perfil">
+      <button type="button" class="mode-btn active" id="tabCampo">📱 App Android (Campo)</button>
+      <button type="button" class="mode-btn" id="tabEscritorio">💻 Escritório (Baixa)</button>
+    </div>
+  </div>
+
+  <!-- VISÃO CAMPO / ANDROID -->
+  <section id="viewCampo">
+    <div class="crm-grid">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h3>+ Novo Pedido de Avaria</h3>
+          <span class="badge badge-blue">Consultor: Lucas Almeida (Demo)</span>
+        </div>
+
+        <div style="display:grid;gap:12px;">
+          <div class="field">
+            <label for="crmClientSearch">Filtrar e selecionar cliente</label>
+            <input type="text" id="crmClientSearch" class="input" placeholder="Digite nome ou bairro (ex.: Centro, Mercado...)" />
+            <select id="crmClientSelect" class="select"></select>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1.4fr 0.6fr auto;gap:8px;align-items:end;">
+            <div class="field">
+              <label for="crmProdSelect">Produto (tabela de avaria)</label>
+              <select id="crmProdSelect" class="select"></select>
+            </div>
+            <div class="field">
+              <label for="crmProdQty">Qtd.</label>
+              <input type="number" id="crmProdQty" class="input tabular-nums" value="1" min="1" max="999" />
+            </div>
+            <button type="button" class="btn btn-blue" id="btnAddProd">Adicionar</button>
+          </div>
+
+          <div id="crmCartList"></div>
+
+          <div style="border-top:1px solid var(--slate-200);padding-top:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <label style="font-size:0.8rem;font-weight:700;color:var(--slate-700);">Formas de Pagamento (sem boleto)</label>
+              <button type="button" class="btn btn-outline btn-sm" id="btnAddPayRow">+ Dividir pagamento</button>
+            </div>
+            <div id="crmPayRows"></div>
+          </div>
+
+          <div class="summary-box tabular-nums">
+            <div class="row"><span>Valor de tabela</span><span id="sumTabela">R$ 0,00</span></div>
+            <div class="row"><span>Desconto (diferença preço livre)</span><span id="sumDesc" style="color:#FCD34D;">R$ 0,00</span></div>
+            <div class="row"><span>Valor pago agora</span><span id="sumPago">R$ 0,00</span></div>
+            <div class="row"><span>Saldo pendente (parcial)</span><span id="sumSaldo" style="color:#FDA4AF;">R$ 0,00</span></div>
+            <div class="row total"><span>Total do Pedido</span><span id="sumTotal">R$ 0,00</span></div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" id="btnSaveOrder">✓ Salvar Pedido &amp; Gerar Recibo</button>
+        </div>
+      </div>
+
+      <!-- Preview em moldura Android -->
+      <div class="phone-frame">
+        <div class="phone-notch-sm"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div>
+            <strong style="font-size:0.95rem;">Meus Lançamentos (Rua)</strong>
+            <div style="font-size:0.74rem;color:var(--slate-500);">Visualização no celular do vendedor</div>
+          </div>
+          <span class="badge badge-green" id="campoCount">0</span>
+        </div>
+        <div id="campoOrdersList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISÃO ESCRITÓRIO / BAIXA -->
+  <section id="viewEscritorio" style="display:none;">
+    <div class="kpi-grid tabular-nums" id="escKpis"></div>
+
+    <div class="card">
+      <div class="filter-row">
+        <input type="text" id="escSearch" class="input" style="max-width:280px;" placeholder="Buscar cliente ou #pedido..." />
+        <select id="escStatusFilter" class="select" style="max-width:190px;">
+          <option value="todos">Todos os status</option>
+          <option value="Pendente">Pendente</option>
+          <option value="Parcial">Pagamento Parcial</option>
+          <option value="Baixado">Baixado (Fechado)</option>
+        </select>
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--slate-500);">🔒 Somente o perfil Escritório pode editar e dar baixa.</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pedido</th>
+              <th>Cliente</th>
+              <th>Itens</th>
+              <th>Total / Desc.</th>
+              <th>Recebido</th>
+              <th>Saldo</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="escTableBody" class="tabular-nums"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Modal Recibo -->
+<div class="modal-backdrop" id="receiptModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Comprovante de Venda (Prévia WhatsApp)</h3>
+      <button type="button" class="modal-close" id="closeReceiptModal">✕</button>
+    </div>
+    <div id="receiptContent" class="receipt-paper"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;" class="no-print">
+      <button type="button" class="btn btn-primary" style="flex:1;" id="btnCopyReceipt">Copiar p/ WhatsApp</button>
+      <button type="button" class="btn btn-outline" id="btnPrintReceipt">Imprimir / PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Baixa / Edição Escritório -->
+<div class="modal-backdrop" id="settleModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="settleTitle">Dar Baixa / Editar Recebimento</h3>
+      <button type="button" class="modal-close" id="closeSettleModal">✕</button>
+    </div>
+    <div id="settleBody" style="display:grid;gap:12px;"></div>
+  </div>
+</div>
+
+
+  <script src="config.js"></script>
+  <script>
+    (function() {
+      if (!window.EIXO_UTILS) {
+        window.EIXO_UTILS = {
+          getConfig: () => ({ whatsappNumero: "5599999999999", siteVoltarUrl: "../index.html", checkoutFinancas360Essencial: "", checkoutFinancas360Pro: "" }),
+          esc: s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"),
+          brl: v => (Number(v)||0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }),
+          openWA: m => window.open("https://wa.me/5599999999999?text=" + encodeURIComponent(m), "_blank", "noopener,noreferrer"),
+          openCheckout: (k, p, m) => window.open("https://wa.me/5599999999999?text=" + encodeURIComponent(m), "_blank", "noopener,noreferrer"),
+          toast: t => alert(t),
+          copyText: (t) => alert("Copiado:\n" + t)
+        };
+      }
+      const cfg = window.EIXO_UTILS.getConfig();
+      const back = document.querySelector(".js-back-link");
+      if (back && cfg.siteVoltarUrl) back.href = cfg.siteVoltarUrl + "#solucoes";
+      const waBtn = document.getElementById("btnDemoWA");
+      if (waBtn) waBtn.addEventListener("click", () => window.EIXO_UTILS.openWA('Olá! Testei a demonstração interativa do CRM de Vendas Externas e Avarias no site da Eixo Sistemas e quero um orçamento para minha operação.'));
+    })();
+
+const STORAGE_KEY = "eixo_demo_crm_v3";
+const CLIENTS = [
+  { id: "c1", nome: "Mercado Bom Preço", bairro: "Centro", fone: "(99) 99100-0101" },
+  { id: "c2", nome: "Comercial Alvorada", bairro: "Trizidela", fone: "(99) 99100-0202" },
+  { id: "c3", nome: "Mercantil São Jorge", bairro: "Esperança", fone: "(99) 99100-0303" },
+  { id: "c4", nome: "Padaria Estrela do Norte", bairro: "Jardim", fone: "(99) 99100-0404" },
+  { id: "c5", nome: "Mini Box da Praça", bairro: "Centro", fone: "(99) 99100-0505" },
+  { id: "c6", nome: "Distribuidora Vale Verde", bairro: "Ramal", fone: "(99) 99100-0606" }
+];
+const PRODUCTS = [
+  { id: "p1", nome: "Caixa Café Torrado 500g (Cx 20)", tabela: 340.00 },
+  { id: "p2", nome: "Fardo Arroz Tipo 1 (10x5kg)", tabela: 285.00 },
+  { id: "p3", nome: "Caixa Óleo de Soja 900ml (Cx 20)", tabela: 158.00 },
+  { id: "p4", nome: "Fardo Açúcar Cristal (10x2kg)", tabela: 96.00 },
+  { id: "p5", nome: "Caixa Leite UHT Integral (Cx 12)", tabela: 68.00 },
+  { id: "p6", nome: "Pacote Sabão em Pó 1kg (Cx 10)", tabela: 115.00 }
+];
+const PAY_METHODS = ["PIX", "Dinheiro", "Cartão Débito", "Cartão Crédito", "Negociação"];
+
+function defaultState() {
+  return {
+    nextId: 1051,
+    orders: [
+      {
+        id: 1048, data: "18/12/2026 09:15", clientId: "c1", cliente: "Mercado Bom Preço", bairro: "Centro",
+        items: [{ nome: "Caixa Café Torrado 500g (Cx 20)", qty: 2, tabela: 340, preco: 310 }],
+        payments: [{ forma: "PIX", valor: 620 }],
+        tabelaTotal: 680, desconto: 60, total: 620, pago: 620, status: "Baixado"
+      },
+      {
+        id: 1049, data: "18/12/2026 11:40", clientId: "c2", cliente: "Comercial Alvorada", bairro: "Trizidela",
+        items: [
+          { nome: "Fardo Arroz Tipo 1 (10x5kg)", qty: 3, tabela: 285, preco: 265 },
+          { nome: "Caixa Óleo de Soja 900ml (Cx 20)", qty: 2, tabela: 158, preco: 150 }
+        ],
+        payments: [{ forma: "PIX", valor: 500 }, { forma: "Dinheiro", valor: 100 }],
+        tabelaTotal: 1171, desconto: 76, total: 1095, pago: 600, status: "Parcial"
+      },
+      {
+        id: 1050, data: "18/12/2026 14:10", clientId: "c5", cliente: "Mini Box da Praça", bairro: "Centro",
+        items: [{ nome: "Caixa Leite UHT Integral (Cx 12)", qty: 5, tabela: 68, preco: 60 }],
+        payments: [{ forma: "Negociação", valor: 0 }],
+        tabelaTotal: 340, desconto: 40, total: 300, pago: 0, status: "Pendente"
+      }
+    ]
+  };
+}
+
+let state = loadState();
+let cart = [{ id: "p1", nome: PRODUCTS[0].nome, qty: 1, tabela: PRODUCTS[0].tabela, preco: 315.00 }];
+let payRows = [{ forma: "PIX", valor: 200 }];
+let currentReceiptText = "";
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return defaultState();
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function renderClientSelect(q = "") {
+  const sel = document.getElementById("crmClientSelect");
+  const prev = sel.value;
+  const term = q.trim().toLowerCase();
+  const filtered = CLIENTS.filter(c => !term || c.nome.toLowerCase().includes(term) || c.bairro.toLowerCase().includes(term));
+  sel.innerHTML = filtered.length
+    ? filtered.map(c => `<option value="${c.id}">${EIXO_UTILS.esc(c.nome)} — ${EIXO_UTILS.esc(c.bairro)}</option>`).join("")
+    : `<option value="">Nenhum cliente encontrado</option>`;
+  if (filtered.some(c => c.id === prev)) sel.value = prev;
+}
+
+function renderProdSelect() {
+  document.getElementById("crmProdSelect").innerHTML = PRODUCTS.map(p =>
+    `<option value="${p.id}">${EIXO_UTILS.esc(p.nome)} (${EIXO_UTILS.brl(p.tabela)})</option>`
+  ).join("");
+}
+
+function renderCart() {
+  const box = document.getElementById("crmCartList");
+  if (!cart.length) {
+    box.innerHTML = `<div style="font-size:0.84rem;color:var(--slate-500);padding:10px;border:1px dashed var(--slate-300);border-radius:10px;text-align:center;">Adicione ao menos um produto acima.</div>`;
+    updateSummary();
+    return;
+  }
+  box.innerHTML = cart.map((it, idx) => {
+    const diff = (it.tabela - it.preco) * it.qty;
+    return `
+      <div class="cart-row tabular-nums">
+        <div>
+          <strong style="display:block;">${EIXO_UTILS.esc(it.nome)}</strong>
+          <small style="color:var(--slate-500);">Tabela: ${EIXO_UTILS.brl(it.tabela)} ${diff > 0 ? `<span style="color:var(--amber-700);font-weight:700;">(-${EIXO_UTILS.brl(diff)} desc.)</span>` : ""}</small>
+        </div>
+        <div class="field"><label>Qtd</label><input type="number" min="1" class="input" style="padding:5px 8px;" data-cart-qty="${idx}" value="${it.qty}" /></div>
+        <div class="field"><label>Preço livre</label><input type="number" min="0" step="0.5" class="input" style="padding:5px 8px;" data-cart-price="${idx}" value="${it.preco}" /></div>
+        <button type="button" class="btn btn-danger btn-sm" data-cart-rm="${idx}" title="Remover">✕</button>
+      </div>
+    `;
+  }).join("");
+  box.querySelectorAll("[data-cart-qty]").forEach(el => el.addEventListener("input", () => {
+    cart[el.dataset.cartQty].qty = Math.max(1, parseInt(el.value, 10) || 1);
+    updateSummary();
+  }));
+  box.querySelectorAll("[data-cart-price]").forEach(el => el.addEventListener("input", () => {
+    cart[el.dataset.cartPrice].preco = Math.max(0, parseFloat(el.value) || 0);
+    updateSummary();
+  }));
+  box.querySelectorAll("[data-cart-rm]").forEach(el => el.addEventListener("click", () => {
+    cart.splice(Number(el.dataset.cartRm), 1);
+    renderCart();
+  }));
+  updateSummary();
+}
+
+function renderPayRows() {
+  const box = document.getElementById("crmPayRows");
+  box.innerHTML = payRows.map((p, idx) => `
+    <div class="pay-row">
+      <select class="select" data-pay-forma="${idx}">
+        ${PAY_METHODS.map(m => `<option value="${m}" ${m === p.forma ? "selected" : ""}>${m}</option>`).join("")}
+      </select>
+      <input type="number" min="0" step="1" class="input tabular-nums" data-pay-val="${idx}" value="${p.valor}" placeholder="Valor pago (R$)" />
+      ${payRows.length > 1 ? `<button type="button" class="btn btn-danger btn-sm" data-pay-rm="${idx}">✕</button>` : `<span></span>`}
+    </div>
+  `).join("");
+  box.querySelectorAll("[data-pay-forma]").forEach(el => el.addEventListener("change", () => {
+    payRows[el.dataset.payForma].forma = el.value;
+    if (el.value === "Negociação") { payRows[el.dataset.payForma].valor = 0; renderPayRows(); }
+    updateSummary();
+  }));
+  box.querySelectorAll("[data-pay-val]").forEach(el => el.addEventListener("input", () => {
+    payRows[el.dataset.payVal].valor = Math.max(0, parseFloat(el.value) || 0);
+    updateSummary();
+  }));
+  box.querySelectorAll("[data-pay-rm]").forEach(el => el.addEventListener("click", () => {
+    payRows.splice(Number(el.dataset.payRm), 1);
+    renderPayRows();
+  }));
+  updateSummary();
+}
+
+function calcDraft() {
+  let tabelaTotal = 0, total = 0;
+  cart.forEach(it => { tabelaTotal += it.tabela * it.qty; total += it.preco * it.qty; });
+  const desconto = Math.max(0, tabelaTotal - total);
+  const pago = Math.min(total, payRows.reduce((acc, p) => acc + (Number(p.valor) || 0), 0));
+  const saldo = Math.max(0, total - pago);
+  return { tabelaTotal, total, desconto, pago, saldo };
+}
+
+function updateSummary() {
+  const s = calcDraft();
+  document.getElementById("sumTabela").textContent = EIXO_UTILS.brl(s.tabelaTotal);
+  document.getElementById("sumDesc").textContent = EIXO_UTILS.brl(s.desconto);
+  document.getElementById("sumPago").textContent = EIXO_UTILS.brl(s.pago);
+  document.getElementById("sumSaldo").textContent = EIXO_UTILS.brl(s.saldo);
+  document.getElementById("sumTotal").textContent = EIXO_UTILS.brl(s.total);
+}
+
+function statusBadge(st) {
+  if (st === "Baixado") return `<span class="badge badge-green">✓ Baixado</span>`;
+  if (st === "Parcial") return `<span class="badge badge-blue">◐ Parcial</span>`;
+  return `<span class="badge badge-amber">◷ Pendente</span>`;
+}
+
+function renderCampoOrders() {
+  document.getElementById("campoCount").textContent = state.orders.length;
+  const box = document.getElementById("campoOrdersList");
+  box.innerHTML = [...state.orders].reverse().map(o => {
+    const saldo = Math.max(0, o.total - o.pago);
+    return `
+      <div class="order-card-m tabular-nums">
+        <div class="top">
+          <strong>#${o.id} • ${EIXO_UTILS.esc(o.cliente)}</strong>
+          ${statusBadge(o.status)}
+        </div>
+        <div style="font-size:0.78rem;color:var(--slate-500);margin-bottom:6px;">${EIXO_UTILS.esc(o.data)} • ${o.items.length} item(ns)</div>
+        <div style="display:flex;justify-content:space-between;font-size:0.84rem;margin-bottom:8px;">
+          <span>Total: <strong>${EIXO_UTILS.brl(o.total)}</strong></span>
+          <span>Saldo: <strong style="color:${saldo > 0 ? 'var(--rose-700)' : 'var(--emerald-700)'};">${EIXO_UTILS.brl(saldo)}</strong></span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="lock-note">🔒 Baixa só no PC</span>
+          <button type="button" class="btn btn-outline btn-sm" data-view-receipt="${o.id}">Recibo</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+  box.querySelectorAll("[data-view-receipt]").forEach(el => el.addEventListener("click", () => openReceipt(Number(el.dataset.viewReceipt))));
+}
+
+function renderEscritorio() {
+  const rec = state.orders.reduce((a, o) => a + o.pago, 0);
+  const pend = state.orders.reduce((a, o) => a + Math.max(0, o.total - o.pago), 0);
+  const desc = state.orders.reduce((a, o) => a + o.desconto, 0);
+  const fech = state.orders.filter(o => o.status === "Baixado").length;
+  document.getElementById("escKpis").innerHTML = `
+    <div class="kpi-card"><small>Total Recebido</small><strong style="color:var(--emerald-700);">${EIXO_UTILS.brl(rec)}</strong></div>
+    <div class="kpi-card"><small>Saldo a Receber</small><strong style="color:var(--rose-700);">${EIXO_UTILS.brl(pend)}</strong></div>
+    <div class="kpi-card"><small>Descontos Concedidos</small><strong style="color:var(--amber-700);">${EIXO_UTILS.brl(desc)}</strong></div>
+    <div class="kpi-card"><small>Pedidos Baixados</small><strong>${fech} / ${state.orders.length}</strong></div>
+  `;
+
+  const q = document.getElementById("escSearch").value.trim().toLowerCase();
+  const stf = document.getElementById("escStatusFilter").value;
+  const rows = [...state.orders].reverse().filter(o => {
+    const okSt = stf === "todos" || o.status === stf;
+    const okQ = !q || o.cliente.toLowerCase().includes(q) || String(o.id).includes(q);
+    return okSt && okQ;
+  });
+
+  document.getElementById("escTableBody").innerHTML = rows.map(o => {
+    const saldo = Math.max(0, o.total - o.pago);
+    const locked = o.status === "Baixado";
+    return `
+      <tr>
+        <td><strong>#${o.id}</strong><div style="font-size:0.72rem;color:var(--slate-500);">${EIXO_UTILS.esc(o.data)}</div></td>
+        <td><strong>${EIXO_UTILS.esc(o.cliente)}</strong><div style="font-size:0.72rem;color:var(--slate-500);">${EIXO_UTILS.esc(o.bairro)}</div></td>
+        <td>${o.items.length} item(ns)</td>
+        <td><strong>${EIXO_UTILS.brl(o.total)}</strong><div style="font-size:0.72rem;color:var(--amber-700);">Desc: ${EIXO_UTILS.brl(o.desconto)}</div></td>
+        <td style="color:var(--emerald-700);font-weight:700;">${EIXO_UTILS.brl(o.pago)}</td>
+        <td style="color:${saldo>0?'var(--rose-700)':'var(--slate-500)'};font-weight:700;">${EIXO_UTILS.brl(saldo)}</td>
+        <td>${statusBadge(o.status)}</td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" data-esc-receipt="${o.id}">Recibo</button>
+            ${locked
+              ? `<span class="lock-note">Fechado</span>`
+              : `<button type="button" class="btn btn-primary btn-sm" data-esc-settle="${o.id}">Dar Baixa</button>`}
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("") || `<tr><td colspan="8" style="text-align:center;color:var(--slate-500);padding:20px;">Nenhum pedido encontrado.</td></tr>`;
+
+  document.querySelectorAll("[data-esc-receipt]").forEach(b => b.addEventListener("click", () => openReceipt(Number(b.dataset.escReceipt))));
+  document.querySelectorAll("[data-esc-settle]").forEach(b => b.addEventListener("click", () => openSettle(Number(b.dataset.escSettle))));
+}
+
+function openReceipt(id) {
+  const o = state.orders.find(x => x.id === id);
+  if (!o) return;
+  const saldo = Math.max(0, o.total - o.pago);
+  const pays = o.payments.map(p => `${p.forma}: ${EIXO_UTILS.brl(p.valor)}`).join(" | ");
+  document.getElementById("receiptContent").innerHTML = `
+    <div class="r-head">
+      <strong style="font-size:1.05rem;">COMPROVANTE DE PEDIDO #${o.id}</strong>
+      <div style="font-size:0.76rem;color:var(--slate-500);">Eixo Sistemas • Demonstração Fictícia • ${EIXO_UTILS.esc(o.data)}</div>
+    </div>
+    <div style="margin-bottom:10px;font-size:0.84rem;">
+      <div><strong>Cliente:</strong> ${EIXO_UTILS.esc(o.cliente)} (${EIXO_UTILS.esc(o.bairro)})</div>
+      <div><strong>Consultor:</strong> Lucas Almeida (Demo)</div>
+    </div>
+    <div style="border-top:1px solid var(--slate-200);border-bottom:1px solid var(--slate-200);padding:8px 0;margin-bottom:8px;">
+      ${o.items.map(it => `<div class="r-line"><span>${it.qty}x ${EIXO_UTILS.esc(it.nome)}</span><strong class="tabular-nums">${EIXO_UTILS.brl(it.qty * it.preco)}</strong></div>`).join("")}
+    </div>
+    <div class="r-line"><span>Valor de tabela:</span><span class="tabular-nums">${EIXO_UTILS.brl(o.tabelaTotal)}</span></div>
+    <div class="r-line"><span>Desconto concedido:</span><span class="tabular-nums">-${EIXO_UTILS.brl(o.desconto)}</span></div>
+    <div class="r-line" style="font-size:1rem;font-weight:800;"><span>TOTAL:</span><span class="tabular-nums">${EIXO_UTILS.brl(o.total)}</span></div>
+    <div class="r-line"><span>Pagamento(s):</span><span>${EIXO_UTILS.esc(pays)}</span></div>
+    <div class="r-line"><span>Pago agora:</span><strong style="color:var(--emerald-700);" class="tabular-nums">${EIXO_UTILS.brl(o.pago)}</strong></div>
+    <div class="r-line"><span>Saldo restante:</span><strong style="color:${saldo>0?'var(--rose-700)':'var(--emerald-700)'};" class="tabular-nums">${EIXO_UTILS.brl(saldo)}</strong></div>
+  `;
+  currentReceiptText = `*COMPROVANTE PEDIDO #${o.id}* (${o.data})\nCliente: ${o.cliente} - ${o.bairro}\n` +
+    o.items.map(it => `• ${it.qty}x ${it.nome}: ${EIXO_UTILS.brl(it.qty * it.preco)}`).join("\n") +
+    `\nDesconto: ${EIXO_UTILS.brl(o.desconto)}\n*Total: ${EIXO_UTILS.brl(o.total)}*\nPago: ${EIXO_UTILS.brl(o.pago)} (${pays})\nSaldo: ${EIXO_UTILS.brl(saldo)}`;
+  document.getElementById("receiptModal").classList.add("open");
+}
+
+function openSettle(id) {
+  const o = state.orders.find(x => x.id === id);
+  if (!o) return;
+  const saldo = Math.max(0, o.total - o.pago);
+  document.getElementById("settleTitle").textContent = `Baixa & Ajuste • Pedido #${o.id}`;
+  document.getElementById("settleBody").innerHTML = `
+    <div style="font-size:0.86rem;background:var(--slate-50);padding:12px;border-radius:10px;border:1px solid var(--slate-200);">
+      <strong>${EIXO_UTILS.esc(o.cliente)}</strong> — Total: <strong class="tabular-nums">${EIXO_UTILS.brl(o.total)}</strong> | Já pago: <strong class="tabular-nums">${EIXO_UTILS.brl(o.pago)}</strong> | Saldo: <strong style="color:var(--rose-700);" class="tabular-nums">${EIXO_UTILS.brl(saldo)}</strong>
+    </div>
+    <div class="field">
+      <label for="stPayForma">Forma do novo recebimento</label>
+      <select id="stPayForma" class="select">${PAY_METHODS.filter(m => m !== "Negociação").map(m => `<option>${m}</option>`).join("")}</select>
+    </div>
+    <div class="field">
+      <label for="stPayVal">Valor recebido agora (R$)</label>
+      <input type="number" id="stPayVal" class="input tabular-nums" min="0" max="${saldo}" step="0.01" value="${saldo.toFixed(2)}" />
+    </div>
+    <button type="button" class="btn btn-primary btn-block" id="btnConfirmSettle">Confirmar Recebimento</button>
+    <p style="font-size:0.76rem;color:var(--slate-500);">Ao quitar 100% do saldo, o pedido muda para <strong>Baixado</strong> e fica travado contra alterações acidentais.</p>
+  `;
+  document.getElementById("settleModal").classList.add("open");
+  document.getElementById("btnConfirmSettle").addEventListener("click", () => {
+    const val = Math.min(saldo, Math.max(0, parseFloat(document.getElementById("stPayVal").value) || 0));
+    const forma = document.getElementById("stPayForma").value;
+    if (val <= 0) { EIXO_UTILS.toast("Informe um valor maior que zero."); return; }
+    o.payments.push({ forma, valor: val });
+    o.pago = Math.min(o.total, o.pago + val);
+    o.status = (o.total - o.pago) <= 0.01 ? "Baixado" : "Parcial";
+    saveState();
+    document.getElementById("settleModal").classList.remove("open");
+    renderCampoOrders();
+    renderEscritorio();
+    EIXO_UTILS.toast(o.status === "Baixado" ? `Pedido #${o.id} baixado e travado!` : `Pagamento parcial registrado!`);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderClientSelect();
+  renderProdSelect();
+  renderCart();
+  renderPayRows();
+  renderCampoOrders();
+  renderEscritorio();
+
+  document.getElementById("crmClientSearch").addEventListener("input", e => renderClientSelect(e.target.value));
+  document.getElementById("btnAddProd").addEventListener("click", () => {
+    const pid = document.getElementById("crmProdSelect").value;
+    const qty = Math.max(1, parseInt(document.getElementById("crmProdQty").value, 10) || 1);
+    const p = PRODUCTS.find(x => x.id === pid);
+    if (!p) return;
+    cart.push({ id: p.id, nome: p.nome, qty, tabela: p.tabela, preco: p.tabela });
+    renderCart();
+  });
+  document.getElementById("btnAddPayRow").addEventListener("click", () => {
+    payRows.push({ forma: "Dinheiro", valor: 0 });
+    renderPayRows();
+  });
+  document.getElementById("btnSaveOrder").addEventListener("click", () => {
+    const cid = document.getElementById("crmClientSelect").value;
+    const client = CLIENTS.find(c => c.id === cid);
+    if (!client) { EIXO_UTILS.toast("Selecione um cliente."); return; }
+    if (!cart.length) { EIXO_UTILS.toast("Adicione ao menos 1 produto."); return; }
+    const s = calcDraft();
+    const now = new Date();
+    const dt = now.toLocaleDateString("pt-BR") + " " + now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    const newOrder = {
+      id: state.nextId++,
+      data: dt, clientId: client.id, cliente: client.nome, bairro: client.bairro,
+      items: cart.map(it => Object.assign({}, it)),
+      payments: payRows.map(p => ({ forma: p.forma, valor: Number(p.valor) || 0 })),
+      tabelaTotal: s.tabelaTotal, desconto: s.desconto, total: s.total, pago: s.pago,
+      status: s.pago >= s.total && s.total > 0 ? "Baixado" : (s.pago > 0 ? "Parcial" : "Pendente")
+    };
+    state.orders.push(newOrder);
+    saveState();
+    cart = [];
+    payRows = [{ forma: "PIX", valor: 0 }];
+    renderCart(); renderPayRows(); renderCampoOrders(); renderEscritorio();
+    openReceipt(newOrder.id);
+    EIXO_UTILS.toast(`Pedido #${newOrder.id} salvo!`);
+  });
+
+  document.getElementById("tabCampo").addEventListener("click", () => {
+    document.getElementById("tabCampo").classList.add("active");
+    document.getElementById("tabEscritorio").classList.remove("active");
+    document.getElementById("viewCampo").style.display = "";
+    document.getElementById("viewEscritorio").style.display = "none";
+  });
+  document.getElementById("tabEscritorio").addEventListener("click", () => {
+    document.getElementById("tabEscritorio").classList.add("active");
+    document.getElementById("tabCampo").classList.remove("active");
+    document.getElementById("viewEscritorio").style.display = "";
+    document.getElementById("viewCampo").style.display = "none";
+    renderEscritorio();
+  });
+
+  document.getElementById("escSearch").addEventListener("input", renderEscritorio);
+  document.getElementById("escStatusFilter").addEventListener("change", renderEscritorio);
+  document.getElementById("closeReceiptModal").addEventListener("click", () => document.getElementById("receiptModal").classList.remove("open"));
+  document.getElementById("closeSettleModal").addEventListener("click", () => document.getElementById("settleModal").classList.remove("open"));
+  document.getElementById("btnCopyReceipt").addEventListener("click", () => EIXO_UTILS.copyText(currentReceiptText, "Recibo copiado para colar no WhatsApp!"));
+  document.getElementById("btnPrintReceipt").addEventListener("click", () => window.print());
+  document.getElementById("btnResetDemo").addEventListener("click", () => {
+    localStorage.removeItem(STORAGE_KEY);
+    state = defaultState();
+    cart = [{ id: "p1", nome: PRODUCTS[0].nome, qty: 1, tabela: PRODUCTS[0].tabela, preco: 315 }];
+    payRows = [{ forma: "PIX", valor: 200 }];
+    renderCart(); renderPayRows(); renderCampoOrders(); renderEscritorio();
+    EIXO_UTILS.toast("Dados de demonstração restaurados!");
+  });
+});
+
+  </script>
+</body>
+</html>
