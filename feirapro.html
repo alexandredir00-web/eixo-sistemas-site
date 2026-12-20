@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>FEIRAPRO PDV Offline — Demo Eixo Sistemas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --slate-950: #020617;
+  --slate-900: #0F172A;
+  --slate-800: #1E293B;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748B;
+  --slate-400: #94A3B8;
+  --slate-300: #CBD5E1;
+  --slate-200: #E2E8F0;
+  --slate-100: #F1F5F9;
+  --slate-50:  #F8FAFC;
+  --white:     #FFFFFF;
+  --blue-700:  #1D4ED8;
+  --blue-600:  #2563EB;
+  --blue-100:  #DBEAFE;
+  --blue-50:   #EFF6FF;
+  --emerald-700: #047857;
+  --emerald-600: #059669;
+  --emerald-500: #10B981;
+  --emerald-100: #D1FAE5;
+  --emerald-50:  #ECFDF5;
+  --amber-700: #B45309;
+  --amber-100: #FEF3C7;
+  --amber-50:  #FFFBEB;
+  --rose-700:  #BE123C;
+  --rose-600:  #E11D48;
+  --rose-100:  #FFE4E6;
+  --rose-50:   #FFF1F2;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 24px -6px rgba(15, 23, 42, 0.1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; }
+body {
+  font-family: var(--font-body);
+  background: var(--slate-100);
+  color: var(--slate-800);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 48px;
+}
+h1, h2, h3, h4 { font-family: var(--font-display); color: var(--slate-900); line-height: 1.2; letter-spacing: -0.02em; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: inherit; }
+button { cursor: pointer; border: none; background: none; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.demo-topbar {
+  position: sticky; top: 0; z-index: 120;
+  background: var(--slate-950); color: var(--white);
+  border-bottom: 1px solid rgba(255,255,255,.1); padding: 10px 16px;
+}
+.demo-topbar-inner {
+  max-width: 1240px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+}
+.demo-topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.demo-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.82rem; font-weight: 700; color: var(--slate-200);
+  padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,.08);
+}
+.demo-back:hover { background: rgba(255,255,255,.16); color: #fff; }
+.demo-pill {
+  font-size: 0.7rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(245, 158, 11, 0.2); color: #FCD34D; border: 1px solid rgba(245,158,11,.35);
+}
+.demo-topbar-right { display: flex; align-items: center; gap: 8px; }
+.demo-reset-btn {
+  font-size: 0.78rem; font-weight: 600; color: var(--slate-300);
+  padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18);
+}
+.demo-reset-btn:hover { background: rgba(255,255,255,.1); color: #fff; }
+.demo-cta-btn {
+  font-size: 0.8rem; font-weight: 700; color: #fff;
+  padding: 7px 14px; border-radius: 8px; background: var(--emerald-600);
+}
+.demo-cta-btn:hover { background: var(--emerald-700); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 20px 16px; }
+.card {
+  background: var(--white); border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-sm);
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.88rem;
+  min-height: 42px; transition: all .15s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--emerald-600); color: #fff; }
+.btn-primary:hover { background: var(--emerald-700); }
+.btn-blue { background: var(--blue-600); color: #fff; }
+.btn-blue:hover { background: var(--blue-700); }
+.btn-dark { background: var(--slate-900); color: #fff; }
+.btn-dark:hover { background: var(--slate-800); }
+.btn-outline { background: #fff; border: 1px solid var(--slate-300); color: var(--slate-800); }
+.btn-outline:hover { border-color: var(--blue-600); color: var(--blue-600); background: var(--blue-50); }
+.btn-danger { background: var(--rose-50); color: var(--rose-700); border: 1px solid var(--rose-100); }
+.btn-danger:hover { background: var(--rose-100); }
+.btn-sm { min-height: 34px; padding: 5px 11px; font-size: 0.8rem; border-radius: 8px; }
+.btn-block { width: 100%; }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.badge-green { background: var(--emerald-100); color: var(--emerald-700); }
+.badge-blue { background: var(--blue-100); color: var(--blue-700); }
+.badge-amber { background: var(--amber-100); color: var(--amber-700); }
+.badge-rose { background: var(--rose-100); color: var(--rose-700); }
+.badge-slate { background: var(--slate-100); color: var(--slate-700); }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+.kpi-card { background: #fff; border: 1px solid var(--slate-200); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow-sm); }
+.kpi-card small { display: block; font-size: 0.75rem; font-weight: 600; color: var(--slate-500); margin-bottom: 4px; }
+.kpi-card strong { font-family: var(--font-display); font-size: 1.38rem; font-weight: 800; color: var(--slate-900); }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 0.78rem; font-weight: 700; color: var(--slate-700); }
+.input, .select, .textarea {
+  width: 100%; padding: 9px 12px; border-radius: 9px;
+  border: 1px solid var(--slate-300); background: #fff; color: var(--slate-900); font-size: 0.9rem; outline: none;
+}
+.input:focus, .select:focus, .textarea:focus { border-color: var(--blue-600); box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+.table-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; text-align: left; }
+th, td { padding: 11px 12px; border-bottom: 1px solid var(--slate-200); vertical-align: middle; }
+th { background: var(--slate-50); color: var(--slate-600); font-size: 0.74rem; text-transform: uppercase; letter-spacing: .04em; font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,.65); z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px; }
+.modal-backdrop.open { display: flex; }
+.modal { background: #fff; border-radius: 18px; width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto; padding: 22px; box-shadow: 0 24px 50px rgba(2,6,23,.35); }
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--slate-200); }
+.modal-close { width: 32px; height: 32px; border-radius: 8px; background: var(--slate-100); font-weight: 800; color: var(--slate-700); }
+@media (max-width: 860px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .demo-pill { display: none; } .kpi-card strong { font-size: 1.15rem; } }
+@media print { .demo-topbar, .no-print { display: none !important; } body { background: #fff; padding: 0; } }
+
+
+.pos-status {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  background: #fff; border: 1px solid var(--slate-200); border-radius: 16px; padding: 14px 18px; margin-bottom: 16px;
+}
+.net-toggle {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+  font-size: 0.82rem; font-weight: 800; transition: all .15s;
+}
+.net-toggle.online { background: var(--emerald-100); color: var(--emerald-700); border: 1px solid #6EE7B7; }
+.net-toggle.offline { background: var(--amber-100); color: var(--amber-700); border: 1px solid #FCD34D; }
+.pos-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 16px; align-items: start; }
+.sku-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.sku-btn {
+  background: #fff; border: 1.5px solid var(--slate-200); border-radius: 12px; padding: 12px;
+  text-align: left; display: flex; flex-direction: column; gap: 4px; transition: all .12s;
+}
+.sku-btn:hover { border-color: var(--blue-600); background: var(--blue-50); }
+.sku-btn:disabled { opacity: .45; cursor: not-allowed; }
+.sku-code { font-size: 0.68rem; font-weight: 700; color: var(--slate-400); font-family: monospace; }
+.sku-price { font-family: var(--font-display); font-size: 1.08rem; font-weight: 800; color: var(--slate-900); margin-top: 4px; }
+.queue-banner {
+  background: var(--amber-50); border: 1px solid #FCD34D; border-radius: 12px; padding: 12px 14px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px;
+}
+@media (max-width: 900px) { .pos-grid { grid-template-columns: 1fr; } .sku-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  </style>
+</head>
+<body>
+  <header class="demo-topbar">
+    <div class="demo-topbar-inner">
+      <div class="demo-topbar-left">
+        <a href="../index.html#prova-tecnica" class="demo-back js-back-link">← Voltar ao site</a>
+        <span class="demo-pill">Modo Demonstração • Dados fictícios</span>
+      </div>
+      <div class="demo-topbar-right">
+        <button type="button" class="demo-reset-btn" id="btnResetDemo">Restaurar exemplo</button>
+        <button type="button" class="demo-cta-btn" id="btnDemoWA">Quero um igual</button>
+      </div>
+    </div>
+  </header>
+
+
+<main class="wrap">
+  <div style="margin-bottom:14px;">
+    <h1 style="font-size:1.45rem;">FEIRAPRO — Frente de Caixa Móvel &amp; Fila Offline</h1>
+    <p style="font-size:0.86rem;color:var(--slate-600);">Simule uma venda em feira/evento: alterne para <strong>Sem Internet (Modo Offline)</strong>, finalize vendas na fila com ID provisório (<code>OFF-001</code>) e depois clique em <strong>Sincronizar</strong>.</p>
+  </div>
+
+  <div class="pos-status">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <button type="button" class="net-toggle online" id="btnToggleNet">● ONLINE • Sincronização imediata</button>
+      <span class="badge badge-slate">612 SKUs (amostra ativa: 9)</span>
+      <span class="badge badge-blue">Latência média &lt; 2s</span>
+    </div>
+    <div style="font-size:0.84rem;font-weight:700;" class="tabular-nums">
+      Vendidos hoje: <span id="posTodayTotal" style="color:var(--emerald-700);">R$ 0,00</span>
+    </div>
+  </div>
+
+  <div class="queue-banner" id="queueBanner" style="display:none;">
+    <span style="font-size:0.86rem;font-weight:700;color:var(--amber-700);">⚠ <span id="queueCount">0</span> venda(s) aguardando na Fila Offline (ID provisório).</span>
+    <button type="button" class="btn btn-dark btn-sm" id="btnSyncQueue">🔄 Sincronizar Fila Agora</button>
+  </div>
+
+  <div class="pos-grid">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+        <h3>Toque rápido — Catálogo</h3>
+        <input type="text" id="posSearch" class="input" style="max-width:220px;" placeholder="Buscar SKU ou nome..." />
+      </div>
+      <div class="sku-grid" id="skuGrid"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:10px;">Carrinho / PDV</h3>
+      <div id="posCart" style="min-height:110px;"></div>
+      <div style="border-top:1px solid var(--slate-200);padding-top:10px;margin-top:10px;display:grid;gap:10px;">
+        <div style="display:flex;justify-content:space-between;font-family:var(--font-display);font-size:1.25rem;font-weight:800;" class="tabular-nums">
+          <span>Total</span><span id="posTotal">R$ 0,00</span>
+        </div>
+        <div class="field">
+          <label for="posPay">Forma de Pagamento</label>
+          <select id="posPay" class="select">
+            <option value="PIX">PIX</option>
+            <option value="Cartão">Cartão (Débito / Crédito)</option>
+            <option value="Dinheiro">Dinheiro (com cálculo de troco)</option>
+          </select>
+        </div>
+        <div class="field" id="cashBox" style="display:none;">
+          <label for="posCash">Valor recebido em espécie (R$)</label>
+          <input type="number" id="posCash" class="input tabular-nums" min="0" step="1" placeholder="Ex.: 100" />
+          <small id="posChangeTxt" style="font-weight:700;color:var(--emerald-700);"></small>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" id="btnFinishSale">✓ Finalizar Venda Rápida</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h3 style="margin-bottom:10px;">Últimas Vendas Registradas</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID Venda</th><th>Horário</th><th>Itens</th><th>Pagamento</th><th>Total</th><th>Status</th></tr></thead>
+        <tbody id="posHistBody" class="tabular-nums"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+
+  <script src="config.js"></script>
+  <script>
+    (function() {
+      if (!window.EIXO_UTILS) {
+        window.EIXO_UTILS = {
+          getConfig: () => ({ whatsappNumero: "5599999999999", siteVoltarUrl: "../index.html", checkoutFinancas360Essencial: "", checkoutFinancas360Pro: "" }),
+          esc: s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"),
+          brl: v => (Number(v)||0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }),
+          openWA: m => window.open("https://wa.me/5599999999999?text=" + encodeURIComponent(m), "_blank", "noopener,noreferrer"),
+          openCheckout: (k, p, m) => window.open("https://wa.me/5599999999999?text=" + encodeURIComponent(m), "_blank", "noopener,noreferrer"),
+          toast: t => alert(t),
+          copyText: (t) => alert("Copiado:\n" + t)
+        };
+      }
+      const cfg = window.EIXO_UTILS.getConfig();
+      const back = document.querySelector(".js-back-link");
+      if (back && cfg.siteVoltarUrl) back.href = cfg.siteVoltarUrl + "#prova-tecnica";
+      const waBtn = document.getElementById("btnDemoWA");
+      if (waBtn) waBtn.addEventListener("click", () => window.EIXO_UTILS.openWA('Olá! Testei a demonstração do FEIRAPRO (PDV móvel com fila offline) e quero um sistema assim para minhas vendas/eventos.'));
+    })();
+
+const INIT_SKUS = [
+  { code: "SKU-101", name: "Camiseta Algodão Basic", price: 59.90, stock: 18 },
+  { code: "SKU-102", name: "Boné Bordado Premium", price: 45.00, stock: 12 },
+  { code: "SKU-103", name: "Garrafa Térmica 750ml", price: 79.00, stock: 9 },
+  { code: "SKU-104", name: "Ecobag Feira Reforçada", price: 25.00, stock: 34 },
+  { code: "SKU-105", name: "Caneca Esmaltada 350ml", price: 32.00, stock: 15 },
+  { code: "SKU-106", name: "Agenda Artesanal 2027", price: 42.00, stock: 10 },
+  { code: "SKU-107", name: "Pulseira Couro Artesanal", price: 29.90, stock: 22 },
+  { code: "SKU-108", name: "Kit Adesivos Exclusivo", price: 15.00, stock: 40 },
+  { code: "SKU-109", name: "Café Especial 250g", price: 38.00, stock: 14 }
+];
+let skus = INIT_SKUS.map(s => Object.assign({}, s));
+let posCart = {};
+let isOnline = true;
+let offSeq = 1, onSeq = 1041;
+let sales = [
+  { id: "VEN-1040", time: "14:02", qty: 2, pay: "PIX", total: 104.90, synced: true }
+];
+
+function renderSkus() {
+  const q = document.getElementById("posSearch").value.trim().toLowerCase();
+  const list = skus.filter(s => !q || s.name.toLowerCase().includes(q) || s.code.toLowerCase().includes(q));
+  document.getElementById("skuGrid").innerHTML = list.map(s => `
+    <button type="button" class="sku-btn" data-sku="${s.code}" ${s.stock <= 0 ? "disabled" : ""}>
+      <span class="sku-code">${s.code} • Est: ${s.stock}</span>
+      <strong style="font-size:0.86rem;">${EIXO_UTILS.esc(s.name)}</strong>
+      <span class="sku-price tabular-nums">${EIXO_UTILS.brl(s.price)}</span>
+    </button>`).join("");
+  document.querySelectorAll("[data-sku]").forEach(b => b.addEventListener("click", () => {
+    const code = b.dataset.sku;
+    const item = skus.find(x => x.code === code);
+    if (!item || (posCart[code] || 0) >= item.stock) { EIXO_UTILS.toast("Estoque máximo atingido!"); return; }
+    posCart[code] = (posCart[code] || 0) + 1;
+    renderPosCart();
+  }));
+}
+
+function getCartTotal() {
+  return Object.entries(posCart).reduce((sum, [code, qty]) => {
+    const s = skus.find(x => x.code === code);
+    return sum + (s ? s.price * qty : 0);
+  }, 0);
+}
+
+function updateChange() {
+  const total = getCartTotal();
+  const paid = parseFloat(document.getElementById("posCash").value) || 0;
+  const el = document.getElementById("posChangeTxt");
+  if (paid <= 0) { el.textContent = ""; return; }
+  el.textContent = paid >= total ? `Troco: ${EIXO_UTILS.brl(paid - total)}` : `Faltam: ${EIXO_UTILS.brl(total - paid)}`;
+}
+
+function renderPosCart() {
+  const entries = Object.entries(posCart).filter(([,q]) => q > 0);
+  const total = getCartTotal();
+  document.getElementById("posTotal").textContent = EIXO_UTILS.brl(total);
+  document.getElementById("posCart").innerHTML = entries.length ? entries.map(([code, q]) => {
+    const s = skus.find(x => x.code === code);
+    return `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--slate-100);font-size:0.84rem;" class="tabular-nums">
+        <div><strong>${EIXO_UTILS.esc(s.name)}</strong><div style="font-size:0.75rem;color:var(--slate-500);">${q}x ${EIXO_UTILS.brl(s.price)}</div></div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <strong>${EIXO_UTILS.brl(s.price * q)}</strong>
+          <button type="button" class="btn btn-danger btn-sm" style="min-height:26px;padding:2px 7px;" data-pos-rm="${code}">−</button>
+        </div>
+      </div>`;
+  }).join("") : `<div style="padding:22px;text-align:center;color:var(--slate-400);font-size:0.84rem;">Toque em um produto ao lado para iniciar a venda.</div>`;
+  document.querySelectorAll("[data-pos-rm]").forEach(b => b.addEventListener("click", () => {
+    const c = b.dataset.posRm;
+    posCart[c] = (posCart[c] || 0) - 1;
+    if (posCart[c] <= 0) delete posCart[c];
+    renderPosCart();
+  }));
+  updateChange();
+}
+
+function renderHistory() {
+  const queued = sales.filter(s => !s.synced).length;
+  const totalDay = sales.reduce((a, s) => a + s.total, 0);
+  document.getElementById("posTodayTotal").textContent = EIXO_UTILS.brl(totalDay);
+  document.getElementById("queueCount").textContent = queued;
+  document.getElementById("queueBanner").style.display = queued > 0 ? "flex" : "none";
+  document.getElementById("posHistBody").innerHTML = sales.map(s => `
+    <tr>
+      <td><strong>${EIXO_UTILS.esc(s.id)}</strong></td>
+      <td>${EIXO_UTILS.esc(s.time)}</td>
+      <td>${s.qty} un.</td>
+      <td>${EIXO_UTILS.esc(s.pay)}</td>
+      <td><strong>${EIXO_UTILS.brl(s.total)}</strong></td>
+      <td>${s.synced ? '<span class="badge badge-green">✓ Sincronizada</span>' : '<span class="badge badge-amber">◷ Fila Offline</span>'}</td>
+    </tr>`).join("");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderSkus(); renderPosCart(); renderHistory();
+  document.getElementById("posSearch").addEventListener("input", renderSkus);
+  document.getElementById("posPay").addEventListener("change", e => {
+    document.getElementById("cashBox").style.display = e.target.value === "Dinheiro" ? "" : "none";
+  });
+  document.getElementById("posCash").addEventListener("input", updateChange);
+  document.getElementById("btnToggleNet").addEventListener("click", () => {
+    isOnline = !isOnline;
+    const b = document.getElementById("btnToggleNet");
+    b.className = "net-toggle " + (isOnline ? "online" : "offline");
+    b.textContent = isOnline ? "● ONLINE • Sincronização imediata" : "○ OFFLINE • Salvando na fila local";
+    EIXO_UTILS.toast(isOnline ? "Conexão restaurada!" : "Modo Offline ativado! Faça uma venda para testar a fila.");
+  });
+  document.getElementById("btnFinishSale").addEventListener("click", () => {
+    const entries = Object.entries(posCart).filter(([,q]) => q > 0);
+    if (!entries.length) { EIXO_UTILS.toast("Adicione produtos ao carrinho primeiro."); return; }
+    const total = getCartTotal();
+    const qty = entries.reduce((a, [,q]) => a + q, 0);
+    entries.forEach(([code, q]) => {
+      const s = skus.find(x => x.code === code);
+      if (s) s.stock = Math.max(0, s.stock - q);
+    });
+    const now = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    const id = isOnline ? `VEN-${onSeq++}` : `OFF-${String(offSeq++).padStart(3, "0")}`;
+    sales.unshift({ id, time: now, qty, pay: document.getElementById("posPay").value, total, synced: isOnline });
+    posCart = {};
+    document.getElementById("posCash").value = "";
+    renderSkus(); renderPosCart(); renderHistory();
+    EIXO_UTILS.toast(isOnline ? `Venda ${id} concluída em 0,3s!` : `Sem internet: venda salva na fila (${id})!`);
+  });
+  document.getElementById("btnSyncQueue").addEventListener("click", () => {
+    if (!isOnline) {
+      isOnline = true;
+      const b = document.getElementById("btnToggleNet");
+      b.className = "net-toggle online";
+      b.textContent = "● ONLINE • Sincronização imediata";
+    }
+    let count = 0;
+    sales.forEach(s => {
+      if (!s.synced) { s.id = `VEN-${onSeq++}`; s.synced = true; count++; }
+    });
+    renderHistory();
+    EIXO_UTILS.toast(`${count} venda(s) sincronizada(s) com ID oficial!`);
+  });
+  document.getElementById("btnResetDemo").addEventListener("click", () => {
+    skus = INIT_SKUS.map(s => Object.assign({}, s));
+    posCart = {}; isOnline = true; offSeq = 1; onSeq = 1041;
+    sales = [{ id: "VEN-1040", time: "14:02", qty: 2, pay: "PIX", total: 104.90, synced: true }];
+    document.getElementById("btnToggleNet").className = "net-toggle online";
+    document.getElementById("btnToggleNet").textContent = "● ONLINE • Sincronização imediata";
+    renderSkus(); renderPosCart(); renderHistory(); EIXO_UTILS.toast("PDV restaurado!");
+  });
+});
+
+  </script>
+</body>
+</html>

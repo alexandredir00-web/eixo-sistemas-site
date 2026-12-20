@@ -1,0 +1,31 @@
+EIXO SISTEMAS — PACOTE COMPLETO VERSÃO 3 (SITE + 6 DEMOS INTERATIVAS)
+======================================================================
+
+ESTRUTURA DE ARQUIVOS:
+├── index.html                  (Landing page principal V3 — pronta para GitHub Pages)
+├── LEIA-ME.txt                 (Este guia rápido)
+└── demos/
+    ├── config.js               (Configuração centralizada de WhatsApp e checkouts)
+    ├── crm-campo.html          (Demo 1: CRM de Vendas Externas & Avarias — Android + Escritório)
+    ├── automacao-erp.html      (Demo 2: Conciliação ERP 3 Etapas + Leitor Fiscal AFD)
+    ├── vitrine-modelo.html     (Demo 3: Vitrine Digital / Catálogo com Sacola WhatsApp)
+    ├── financas-360.html       (Demo 4: Finanças 360° PWA — Caixa, Competência e Balanço)
+    ├── feirapro.html           (Demo 5: FEIRAPRO — PDV Móvel com Fila Offline)
+    └── crm-climatizacao.html   (Demo 6: CRM Serviços Técnicos & Orçamento Visual)
+
+ONDE ATUALIZAR SEUS DADOS REAIS (APENAS 2 ARQUIVOS):
+1. index.html -> procure por "const CONFIG_EIXO"
+   Troque: whatsappNumero, emailContato, checkoutFinancas360Essencial, checkoutFinancas360Pro
+2. demos/config.js -> procure por "window.CONFIG_DEMO"
+   Espelhe os mesmos valores para que os botões "Quero um igual" e checkout nas 6 demos
+   apontem para o seu número e links reais.
+
+COMO PUBLICAR NO GITHUB PAGES (alexandredir00-web/eixo-sistemas-site):
+1. Extraia este ZIP no computador ou celular.
+2. Abra o repositório no GitHub -> Add file -> Upload files.
+3. Arraste juntos o arquivo "index.html" E a pasta "demos/" inteira (mantendo os nomes).
+4. Faça Commit changes. Em 1 a 2 minutos, o site e todas as 6 demos estarão no ar!
+
+SEGURANÇA:
+- 100% dados fictícios rodando localmente no navegador (localStorage / memória).
+- Nenhuma demo conecta em planilhas reais ou expõe dados de clientes.
