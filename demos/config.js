@@ -1,16 +1,13 @@
 /**
  * ============================================================================
- * CONFIGURAÇÃO CENTRAL DAS DEMONSTRAÇÕES — EIXO SISTEMAS (VERSÃO 3)
- * Edite apenas este bloco para atualizar WhatsApp, E-mail e links em TODAS
- * as 6 páginas demonstrativas dentro da pasta /demos/.
+ * CONFIGURAÇÃO CENTRAL DAS DEMONSTRAÇÕES — EIXO SISTEMAS (VERSÃO 4)
+ * Edite apenas este bloco para atualizar WhatsApp e e-mail em TODAS as demos.
  * ============================================================================
  */
 window.CONFIG_DEMO = {
   nomeMarca: "Eixo Sistemas",
   whatsappNumero: "5599999999999", // <-- TROQUE AQUI: 55 + DDD + Número (apenas dígitos)
   emailContato: "contato.eixosistemas@gmail.com",
-  checkoutFinancas360Essencial: "https://seu-link-essencial-aqui.com",
-  checkoutFinancas360Pro: "https://seu-link-pro-aqui.com",
   siteVoltarUrl: "../index.html"
 };
 
@@ -20,8 +17,6 @@ window.EIXO_UTILS = {
       nomeMarca: "Eixo Sistemas",
       whatsappNumero: "5599999999999",
       emailContato: "contato.eixosistemas@gmail.com",
-      checkoutFinancas360Essencial: "https://seu-link-essencial-aqui.com",
-      checkoutFinancas360Pro: "https://seu-link-pro-aqui.com",
       siteVoltarUrl: "../index.html"
     }, window.CONFIG_DEMO || {});
   },
@@ -43,14 +38,9 @@ window.EIXO_UTILS = {
     const url = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   },
-  openCheckout(urlKey, placeholderFrag, fallbackMsg) {
-    const cfg = this.getConfig();
-    const link = String(cfg[urlKey] || "").trim();
-    if (link && !link.includes(placeholderFrag)) {
-      window.open(link, "_blank", "noopener,noreferrer");
-    } else {
-      this.openWA(fallbackMsg);
-    }
+  openCheckout(_urlKey, _placeholderFrag, fallbackMsg) {
+    // Mantido apenas como fallback seguro caso alguma demo antiga acione o método
+    this.openWA(fallbackMsg || "Olá! Vim por uma demonstração da Eixo Sistemas.");
   },
   toast(text) {
     let el = document.getElementById("eixoToast");
